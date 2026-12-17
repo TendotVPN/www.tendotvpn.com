@@ -1,0 +1,18 @@
+{
+    "name": "brightflair/tendot",
+    "description": "Give your team automatic VPN access to company servers.",
+    "type": "project",
+    "require": {
+        "phpgt/webengine": "^5.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Tendot\\": "./class"
+        }
+    },
+    "scripts": {
+        "setup": "@php vendor/phpgt/webengine/setup.php",
+        "post-install-cmd": "@setup",
+        "post-update-cmd": "@setup"
+    }
+}
