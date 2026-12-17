@@ -1,0 +1,17 @@
+@use "../../node_modules/flair/style/lib/flair";
+@use "../pattern/section-frame";
+
+controls-area {
+	display: block;
+
+	> section {
+		@extend %p-section-frame;
+		display: grid;
+		gap: 2rem;
+
+		@media (width > flair.$break-nav) {
+			grid-template-columns: 1fr 1fr;
+			gap: 5%;
+		}
+	}
+}

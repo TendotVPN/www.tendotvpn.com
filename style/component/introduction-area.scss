@@ -1,0 +1,38 @@
+@use "../../node_modules/flair/style/lib/flair";
+@use "../pattern/section-frame";
+
+introduction-area {
+	display: block;
+
+	> section {
+		@extend %p-section-frame;
+
+		.setup-steps {
+			display: grid;
+			gap: 2rem;
+			counter-reset: step;
+			list-style: none;
+			padding: 0;
+			margin-block: 3rem 0;
+
+			> li {
+				counter-increment: step;
+				margin: 0;
+				min-inline-size: 0;
+
+				&::before {
+					content: counter(step, decimal-leading-zero);
+					display: block;
+					border-block-start: 1px solid;
+					padding-block: 1rem;
+					font-family: var(--theme-font-mono);
+				}
+			}
+
+			@media (width > flair.$break-nav) {
+				grid-template-columns: repeat(3, 1fr);
+				gap: 3rem;
+			}
+		}
+	}
+}

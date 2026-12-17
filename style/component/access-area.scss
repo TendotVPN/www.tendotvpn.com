@@ -1,0 +1,21 @@
+@use "../../node_modules/flair/style/lib/flair";
+@use "../pattern/section-frame";
+
+access-area {
+	display: block;
+
+	> section {
+		@extend %p-section-frame;
+
+		.access-examples {
+			display: grid;
+			gap: 1rem;
+			margin-block-start: 2rem;
+			align-items: start;
+
+			@media (width > flair.$break-nav) {
+				grid-template-columns: repeat(3, 1fr);
+			}
+		}
+	}
+}

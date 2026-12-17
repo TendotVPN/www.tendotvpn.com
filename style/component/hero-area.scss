@@ -1,0 +1,30 @@
+@use "../pattern/section-frame";
+
+hero-area {
+	display: block;
+
+	> section {
+		@extend %p-section-frame;
+		text-align: center;
+		padding-block-start: clamp(3rem, 6vw, 6rem);
+		padding-block-end: 3rem;
+
+		> p {
+			margin-inline: auto;
+			font-size: clamp(1.25rem, 2vw, 1.8rem);
+		}
+
+		.network-diagram {
+			margin: 3rem auto 0;
+			max-inline-size: 66rem;
+
+			svg {
+				display: block;
+				inline-size: 100%;
+				block-size: auto;
+			}
+
+			.network-node { fill: var(--theme-color-surface); }
+		}
+	}
+}

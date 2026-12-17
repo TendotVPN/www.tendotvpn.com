@@ -1,8 +1,14 @@
 @use "../node_modules/flair/style/lib/flair";
 @use "../node_modules/flair/style/lib/theme/base";
 @use "theme/tendot";
+@use "font/space-grotesk";
+@use "font/ibm-plex-sans";
 @use "page/common";
-@use "page/index";
+@use "component/hero-area";
+@use "component/introduction-area";
+@use "component/access-area";
+@use "component/controls-area";
+@use "component/pricing-area";
 
 :root {
 	@include base.base;

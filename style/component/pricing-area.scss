@@ -1,0 +1,34 @@
+@use "../pattern/section-frame";
+
+pricing-area {
+	display: block;
+
+	> section {
+		@extend %p-section-frame;
+		border-block-start: 1px solid;
+		margin-inline: var(--tendot-gutter);
+		padding-inline: 0;
+
+		.price-rate {
+			font-size: clamp(1.5rem, 3vw, 2.5rem);
+		}
+
+		.price-example {
+			font-family: var(--theme-font-heading);
+			max-inline-size: none;
+			margin-block: 2rem;
+			font-size: clamp(1.5rem, 3vw, 3rem);
+
+			strong {
+				display: block;
+				font-size: clamp(2.5rem, 6vw, 6rem);
+				line-height: 1.15;
+			}
+		}
+
+		.actions {
+			max-inline-size: none;
+			text-align: end;
+		}
+	}
+}
