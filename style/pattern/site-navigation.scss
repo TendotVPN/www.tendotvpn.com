@@ -1,0 +1,12 @@
+@use "../../node_modules/flair/style/lib/flair";
+
+%p-site-navigation {
+	@extend %p-navigation;
+	font-size: 1rem;
+
+	> ul {
+		flex-direction: row;
+		justify-content: center;
+		gap: 0;
+	}
+}

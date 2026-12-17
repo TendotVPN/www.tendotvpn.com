@@ -1,0 +1,103 @@
+@use "../../node_modules/flair/style/lib/flair";
+
+body.uri--index {
+	.hero {
+		text-align: center;
+		padding-block-start: clamp(3rem, 6vw, 6rem);
+		padding-block-end: 3rem;
+
+		> p {
+			margin-inline: auto;
+			font-size: clamp(1.25rem, 2vw, 1.8rem);
+		}
+
+		.network-diagram {
+			margin: 3rem auto 0;
+			max-inline-size: 66rem;
+
+			svg {
+				display: block;
+				inline-size: 100%;
+				block-size: auto;
+			}
+
+			.network-node { fill: var(--theme-color-surface); }
+		}
+	}
+
+	.setup-steps {
+		display: grid;
+		gap: 2rem;
+		counter-reset: step;
+		list-style: none;
+		padding: 0;
+		margin-block: 3rem 0;
+
+		> li {
+			counter-increment: step;
+			margin: 0;
+			min-inline-size: 0;
+
+			&::before {
+				content: counter(step, decimal-leading-zero);
+				display: block;
+				border-block-start: 1px solid;
+				padding-block: 1rem;
+				font-family: var(--theme-font-mono);
+			}
+		}
+
+		@media (width > flair.$break-nav) {
+			grid-template-columns: repeat(3, 1fr);
+			gap: 3rem;
+		}
+	}
+
+	.access-examples {
+		display: grid;
+		gap: 1rem;
+		margin-block-start: 2rem;
+		align-items: start;
+
+		@media (width > flair.$break-nav) {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+
+	.controls {
+		display: grid;
+		gap: 2rem;
+
+		@media (width > flair.$break-nav) {
+			grid-template-columns: 1fr 1fr;
+			gap: 5%;
+		}
+	}
+
+	.pricing {
+		border-block-start: 1px solid;
+		margin-inline: var(--tendot-gutter);
+		padding-inline: 0;
+
+		.price-rate {
+			font-size: clamp(1.5rem, 3vw, 2.5rem);
+		}
+
+		.price-example {
+			max-inline-size: none;
+			margin-block: 2rem;
+			font-size: clamp(1.5rem, 3vw, 3rem);
+
+			strong {
+				display: block;
+				font-size: clamp(2.5rem, 6vw, 6rem);
+				line-height: 1.15;
+			}
+		}
+
+		.actions {
+			max-inline-size: none;
+			text-align: end;
+		}
+	}
+}

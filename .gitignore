@@ -1,4 +1,6 @@
 /.idea/
 /cache/
+/prototype/
+/node_modules/
 /vendor/
 /www/

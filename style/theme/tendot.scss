@@ -1,0 +1,46 @@
+@mixin tendot {
+	color-scheme: light;
+	--theme-color-text: #000;
+	--theme-color-heading: var(--theme-color-text);
+	--theme-color-page: #fff;
+	--theme-color-surface: #fff;
+	--theme-color-primary: var(--theme-color-text);
+	--theme-color-accent: var(--theme-color-text);
+	--theme-color-ui-contrast: var(--theme-color-surface);
+	--theme-color-border: currentColor;
+	--theme-color-surface-disabled: #eee;
+	--theme-color-muted: #444;
+	--theme-selection-background: #888;
+	--theme-selection-text: #000;
+	--theme-font-body: Arial, sans-serif;
+	--theme-heading-weight: 700;
+	--theme-heading-tracking: -0.045em;
+	--theme-heading-leading: 1.05;
+	--theme-font-size: 1.125rem;
+	--theme-button-radius: 0.5rem;
+	--theme-button-padding-block: 1rem;
+	--theme-button-padding-inline: 1.75rem;
+	--theme-button-weight: 700;
+	--theme-nav-padding-block: 0.625rem;
+	--theme-nav-padding-inline: 0.75rem;
+	--theme-nav-hover-background: var(--theme-color-text);
+	--theme-nav-hover-text: var(--theme-color-surface);
+	--theme-disclosure-weight: 700;
+	--theme-disclosure-hover-background: #888;
+	--theme-link-hover-thickness: 2px;
+	--tendot-gutter: max(6%, calc((100% - 80rem) / 2));
+	--tendot-section-space: clamp(4rem, 7vw, 7rem);
+}
+
+@mixin inverse {
+	--theme-color-text: #fff;
+	--theme-color-heading: #fff;
+	--theme-color-surface: #000;
+	--theme-color-primary: #fff;
+	--theme-color-accent: #fff;
+	--theme-color-ui-contrast: #000;
+	--theme-color-surface-disabled: #222;
+	--theme-color-muted: #ccc;
+	--theme-nav-hover-background: #fff;
+	--theme-nav-hover-text: #000;
+}

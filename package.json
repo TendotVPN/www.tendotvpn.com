@@ -1,0 +1,6 @@
+{
+	"dependencies": {
+		"flair": "github:BrightFlair/flair#master",
+		"sass": "^1.94.2"
+	}
+}

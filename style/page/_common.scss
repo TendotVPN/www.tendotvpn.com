@@ -1,0 +1,74 @@
+@use "../../node_modules/flair/style/lib/flair";
+@use "../pattern/site-navigation";
+
+body {
+	@extend %d-typography;
+	background: var(--theme-color-page);
+
+	> header,
+	> footer {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1rem;
+		padding: 1.5rem var(--tendot-gutter);
+
+		@media (width > flair.$break-nav) {
+			flex-direction: row;
+			justify-content: space-between;
+			padding-block: 2rem;
+		}
+
+		> a {
+			font-size: 1.75rem;
+			font-weight: 700;
+			letter-spacing: -0.05em;
+			text-decoration: none;
+		}
+
+		nav {
+			@extend %p-site-navigation;
+		}
+	}
+
+	main > section {
+		padding: var(--tendot-section-space) var(--tendot-gutter);
+	}
+
+	h1, h2, h3 {
+		margin-block: 0 1.5rem;
+		text-wrap: balance;
+	}
+
+	h1 { font-size: clamp(2.75rem, 7vw, 6.75rem); }
+	h2 { font-size: clamp(2.5rem, 5vw, 5.25rem); }
+	h3 { font-size: 1.75rem; }
+
+	p { max-inline-size: 52ch; }
+
+	.cta { @extend %o-button-primary; }
+
+	details {
+		@extend %o-disclosure;
+		border: 0;
+		border-block-start: 1px solid;
+		margin-block-end: 0;
+
+		> summary {
+			font-size: 1.25rem;
+		}
+	}
+
+	code { font-family: var(--theme-font-mono); }
+
+	main.content-page {
+		padding: var(--tendot-section-space) var(--tendot-gutter);
+		min-block-size: 70vh;
+
+		> h1 { max-inline-size: 16ch; }
+
+		> details {
+			max-inline-size: 52rem;
+		}
+	}
+}

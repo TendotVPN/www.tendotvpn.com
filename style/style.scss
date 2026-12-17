@@ -1,0 +1,19 @@
+@use "../node_modules/flair/style/lib/flair";
+@use "../node_modules/flair/style/lib/theme/base";
+@use "theme/tendot";
+@use "page/common";
+@use "page/index";
+
+:root {
+	@include base.base;
+	@include tendot.tendot;
+}
+
+.inverse {
+	@include tendot.inverse;
+	color: var(--theme-color-text);
+	background: var(--theme-color-surface);
+}
+
+@include flair.init;
+@include flair.typography;
