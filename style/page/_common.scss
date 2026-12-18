@@ -118,11 +118,21 @@ body {
 		text-wrap: balance;
 	}
 
-	h1 { font-size: clamp(2.75rem, 7vw, 6.75rem); }
-	h2 { font-size: clamp(2.5rem, 5vw, 5.25rem); }
-	h3 { font-size: 1.75rem; }
+	h1 {
+		font-size: clamp(2.75rem, 7vw, 6.75rem);
+	}
 
-	p { max-inline-size: 52ch; }
+	h2 {
+		font-size: clamp(2.5rem, 5vw, 5.25rem);
+	}
+
+	h3 {
+		font-size: 1.75rem;
+	}
+
+	p {
+		max-inline-size: 52ch;
+	}
 
 	.cta {
 		@extend %o-button-primary;
@@ -143,13 +153,17 @@ body {
 		}
 	}
 
-	code { font-family: var(--theme-font-mono); }
+	code {
+		font-family: var(--theme-font-mono);
+	}
 
 	main.content-page {
 		padding: var(--tendot-section-space) var(--tendot-gutter);
 		min-block-size: 70vh;
 
-		> h1 { max-inline-size: 16ch; }
+		> h1 {
+			max-inline-size: 16ch;
+		}
 
 		> details {
 			max-inline-size: 52rem;

@@ -1,6 +1,6 @@
 %d-page-exit {
 	&[data-page-exit="page"] {
-		background: Canvas;
+		background: var(--tendot-exit-background);
 
 		> body {
 			opacity: 0;

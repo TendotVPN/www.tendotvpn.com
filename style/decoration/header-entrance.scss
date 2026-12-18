@@ -15,7 +15,9 @@
 				}
 			}
 
-			> a { --header-entrance-delay: 40ms; }
+			> a {
+				--header-entrance-delay: 40ms;
+			}
 
 			> nav > ul > li {
 				@for $index from 1 through 4 {

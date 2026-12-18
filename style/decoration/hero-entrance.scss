@@ -23,9 +23,17 @@
 				}
 			}
 
-			> h1 { --hero-entrance-delay: 560ms; }
-			> p { --hero-entrance-delay: 680ms; }
-			> p:has(.cta) { --hero-entrance-delay: 800ms; }
+			> h1 {
+				--hero-entrance-delay: 560ms;
+			}
+
+			> p {
+				--hero-entrance-delay: 680ms;
+			}
+
+			> p:has(.cta) {
+				--hero-entrance-delay: 800ms;
+			}
 
 			.network-core {
 				scale: var(--home-entrance-progress, 0);
