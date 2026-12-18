@@ -11,8 +11,22 @@ body {
 	> footer {
 		flex-wrap: wrap;
 
-		> a, > nav {
+		> .footer-brand, > nav {
 			@extend %d-first-view;
+		}
+
+		> .footer-brand {
+			text-align: center;
+
+			@media (width > flair.$break-nav) {
+				text-align: start;
+			}
+
+			> .copyright {
+				margin: 0.75rem 0 0;
+				font-size: 0.875rem;
+				color: var(--theme-color-muted);
+			}
 		}
 	}
 
@@ -49,7 +63,7 @@ body {
 			padding-block: 2rem;
 		}
 
-		> a {
+		> a, > .footer-brand > a {
 			@extend %d-brand-switch;
 			display: inline-flex;
 			align-items: center;
