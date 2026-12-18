@@ -27,7 +27,7 @@ async function turnOff(link) {
 				"body > main.content-page > *",
 				"body > main > hero-area > section > *",
 				"body > main > * [data-flux~='flux-first-visible']",
-				"body > footer > a", "body > footer > nav",
+				"body > footer > [data-flux~='flux-first-visible']",
 			].join(", "));
 			document.documentElement.setAttribute("data-page-exit", "content");
 			header.setAttribute("data-switch-off", "");

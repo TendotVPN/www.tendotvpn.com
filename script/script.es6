@@ -1,3 +1,4 @@
 import "@phpgt/flux";
+import "./ui/theme-switcher.es6";
 import "./brand-switch.js";
 import "./ui/home-entrance.es6";

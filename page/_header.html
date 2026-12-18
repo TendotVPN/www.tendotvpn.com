@@ -7,6 +7,15 @@
 	<link rel="icon" href="/favicon.ico" />
 
 	<script>
+		// Restore the saved scheme before CSS paints. System needs no override.
+		try {
+			const scheme = localStorage.getItem("tendot-color-scheme");
+			if(scheme === "light" || scheme === "dark") {
+				document.documentElement.dataset.colorScheme = scheme;
+			}
+		}
+		catch {}
+
 		if(location.pathname === "/" && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
 			const root = document.documentElement;
 			root.setAttribute("data-home-entrance", "");
@@ -38,7 +47,7 @@
 	<script src="/script.js" defer></script>
 </head>
 <body>
-	<header class="inverse">
+	<header>
 		<a href="/" data-brand-switch>
 			<span class="brand-mark" aria-hidden="true"><span>
 				<span class="brand-number">

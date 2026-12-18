@@ -8,13 +8,9 @@ body {
 	@extend %d-typography;
 	background: var(--theme-color-page);
 
-	@media (prefers-reduced-motion: no-preference) {
-		:root[data-section-entrance] & {
-			background: var(--tendot-ink);
-		}
-	}
-
 	> footer {
+		flex-wrap: wrap;
+
 		> a, > nav {
 			@extend %d-first-view;
 		}
@@ -45,6 +41,7 @@ body {
 		align-items: center;
 		gap: 1rem;
 		padding: 1.5rem var(--tendot-gutter);
+		background: var(--theme-color-page);
 
 		@media (width > flair.$break-nav) {
 			flex-direction: row;
@@ -168,5 +165,12 @@ body {
 		> details {
 			max-inline-size: 52rem;
 		}
+	}
+
+	main.home-page {
+		// These sections keep their designed colours in either site theme.
+		color-scheme: light;
+		color: var(--theme-color-text);
+		background: var(--tendot-ink);
 	}
 }

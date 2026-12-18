@@ -19,7 +19,7 @@
 		> main.content-page > *,
 		> main > hero-area > section > *,
 		> main > * [data-flux~="flux-first-visible"],
-		> footer > a, > footer > nav {
+		> footer > [data-flux~="flux-first-visible"] {
 			opacity: 0;
 			transition: opacity 300ms ease;
 

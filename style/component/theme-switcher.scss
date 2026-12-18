@@ -1,0 +1,37 @@
+@use "../../node_modules/flair/style/lib/flair";
+@use "../decoration/first-view";
+
+theme-switcher {
+	@extend %d-first-view;
+	display: block;
+	inline-size: 100%;
+
+	&:has(> [hidden]) {
+		display: none;
+	}
+
+	> div {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.25rem;
+		color: var(--theme-color-muted);
+		font-size: var(--theme-button-font-size);
+
+		@media (width > flair.$break-nav) {
+			justify-content: end;
+		}
+
+		> button {
+			@extend %o-button;
+			border: 0;
+			text-transform: uppercase;
+			letter-spacing: 0.06em;
+
+			&[aria-pressed="true"] {
+				color: var(--theme-color-text);
+				font-weight: 700;
+			}
+		}
+	}
+}

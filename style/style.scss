@@ -11,6 +11,7 @@
 @use "component/access-area";
 @use "component/controls-area";
 @use "component/pricing-area";
+@use "component/theme-switcher";
 
 :root {
 	@extend %d-page-intro;
@@ -28,7 +29,7 @@
 	}
 }
 
-.inverse {
+.inverse, body:has(> main.home-page) > header {
 	@include tendot.inverse;
 	color: var(--theme-color-text);
 	background: var(--theme-color-surface);

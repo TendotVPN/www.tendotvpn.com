@@ -1,5 +1,4 @@
 @mixin tendot {
-	color-scheme: light;
 	--tendot-ink: #04122d;
 	--tendot-paper: #fffaf6;
 	--tendot-white: #fff;
@@ -7,17 +6,17 @@
 	--tendot-red-hover: #ce0023;
 	--tendot-red-dark: #c00021;
 	--tendot-red-off: #96364a;
-	--tendot-border-soft: #bbc0c9;
+	--tendot-border-soft: light-dark(#bbc0c9, #3c4a62);
 
-	--pal-1: var(--tendot-ink);
-	--pal-2: var(--tendot-white);
-	--pal-3: #eee;
-	--pal-4: #818896;
-	--pal-5: #444;
-	--pal-6: var(--tendot-ink);
-	--pal-7: var(--tendot-white);
-	// The paper surface is cream; the base canvas remains white.
-	--pal-10: var(--tendot-paper);
+	--pal-1: light-dark(var(--tendot-ink), var(--tendot-paper));
+	--pal-2: light-dark(var(--tendot-white), var(--tendot-ink));
+	--pal-3: light-dark(#eee, #18253d);
+	--pal-4: light-dark(#818896, #66748c);
+	--pal-5: light-dark(#444, #c2c9d5);
+	--pal-6: var(--pal-1);
+	--pal-7: var(--pal-2);
+	// Keep the paper surface distinct from the base canvas.
+	--pal-10: light-dark(var(--tendot-paper), #0b1933);
 
 	--tendot-intro-background: var(--pal-2);
 	--tendot-exit-background: var(--pal-2);
@@ -53,9 +52,22 @@
 	--theme-link-hover-thickness: 2px;
 	--tendot-gutter: max(6%, calc((100% - 80rem) / 2));
 	--tendot-section-space: clamp(4rem, 7vw, 7rem);
+
+	theme-switcher {
+		--theme-button-font-size: 0.75rem;
+		--theme-button-weight: 400;
+		--theme-button-radius: 0;
+		--theme-button-padding-block: 0;
+		--theme-button-padding-inline: 0.25rem;
+		--theme-button-text: var(--theme-color-muted);
+		--theme-button-background: transparent;
+		--theme-button-background-hover: transparent;
+		--theme-button-background-active: transparent;
+	}
 }
 
 @mixin inverse {
+	color-scheme: light;
 	--pal-1: var(--tendot-white);
 	--pal-2: var(--tendot-ink);
 	--pal-3: #18253d;
