@@ -23,6 +23,27 @@
 		transition: none;
 	}
 
+	@media (prefers-reduced-motion: no-preference) {
+		// Keep all three navy surfaces in step as the body mask expands.
+		&[data-page-intro] > body:has(> main.home-page) {
+			> header, > main.home-page, > main.home-page > hero-area > section {
+				background-color: color-mix(in srgb, var(--tendot-ink) 82%, var(--tendot-white));
+			}
+		}
+
+		&[data-page-intro="reveal"] > body:has(> main.home-page) {
+			> header, > main.home-page, > main.home-page > hero-area > section {
+				animation: tendot-page-intro-background 650ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+			}
+		}
+
+		&[data-page-intro="complete"] > body:has(> main.home-page) {
+			> header, > main.home-page, > main.home-page > hero-area > section {
+				background-color: var(--tendot-ink);
+			}
+		}
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		&[data-page-intro]:not([data-page-intro="complete"]) {
 			--home-entrance-progress: var(--flux-first-visible, 0);
@@ -32,5 +53,14 @@
 			clip-path: none;
 			transition: none;
 		}
+	}
+}
+
+@keyframes tendot-page-intro-background {
+	from {
+		background-color: color-mix(in srgb, var(--tendot-ink) 82%, var(--tendot-white));
+	}
+	to {
+		background-color: var(--tendot-ink);
 	}
 }

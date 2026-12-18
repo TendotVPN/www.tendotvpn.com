@@ -27,5 +27,14 @@
 				}
 			}
 		}
+
+		:root[data-page-intro] &:not([data-switch-off]) {
+			// Animate beneath the initial circle instead of waiting for its reveal.
+			--home-entrance-progress: var(--flux-first-visible, 0);
+
+			> a, > nav > ul > li:nth-child(n) {
+				--header-entrance-delay: 0ms;
+			}
+		}
 	}
 }
