@@ -35,6 +35,28 @@ if(root.hasAttribute("data-home-entrance") && svg) {
 	}
 }
 
+function prepareVisibleContent() {
+	if(matchMedia("(prefers-reduced-motion: reduce)").matches) {
+		return;
+	}
+
+	const elements = document.querySelectorAll([
+		"main [data-flux~='flux-first-visible']",
+		"footer > [data-flux~='flux-first-visible']",
+	].join(", "));
+	for(const element of elements) {
+		const bounds = element.getBoundingClientRect();
+		if(bounds.width > 0 && bounds.height > 0
+			&& bounds.bottom > 0 && bounds.top < window.innerHeight) {
+			element.setAttribute("data-entrance-skip", "");
+		}
+	}
+
+	root.setAttribute("data-sections-ready", "");
+	root.setAttribute("data-section-wipes-ready", "");
+	root.setAttribute("data-section-entrance", "");
+}
+
 function revealSectionBackgrounds() {
 	if(!root.hasAttribute("data-section-entrance") || root.hasAttribute("data-section-wipes-ready")) {
 		return;
@@ -111,7 +133,10 @@ window.addEventListener("pageshow", event => {
 	if(event.persisted) {
 		root.removeAttribute("data-page-intro");
 		root.removeAttribute("data-home-entrance");
-		revealSectionBackgrounds();
-		revealSections();
+	}
+
+	if(!root.hasAttribute("data-home-entrance")) {
+		// Let the browser and Flux restore scrolling before choosing what to skip.
+		requestAnimationFrame(() => requestAnimationFrame(prepareVisibleContent));
 	}
 });

@@ -3,7 +3,7 @@
 	--flux-first-visible: 0;
 
 	@media (prefers-reduced-motion: no-preference) {
-		:root[data-section-entrance] & {
+		:root[data-section-entrance] &:not([data-entrance-skip]) {
 			// A mask leaves the geometry available to Flux's visibility observer.
 			--wipe-progress: calc(var(--flux-first-visible) * var(--section-wipes-ready, 0));
 			mask-image: linear-gradient(#000, #000);

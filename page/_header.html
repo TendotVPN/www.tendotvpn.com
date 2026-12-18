@@ -16,31 +16,49 @@
 		}
 		catch {}
 
-		if(location.pathname === "/" && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+		if(location.pathname === "/") {
 			const root = document.documentElement;
-			root.setAttribute("data-home-entrance", "");
-			root.setAttribute("data-section-entrance", "");
+			const animate = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+			let entrance = null;
 			try {
+				const requested = sessionStorage.getItem("tendot-home-entrance");
+				sessionStorage.removeItem("tendot-home-entrance");
 				const now = Date.now();
 				const lastIntro = Number(sessionStorage.getItem("tendot-page-intro-at"));
+				const navigationType = performance.getEntriesByType("navigation")[0]?.type;
 				const internalReferrer = document.referrer
 					&& new URL(document.referrer).host === location.host;
 
-				if(!internalReferrer && now - lastIntro >= 10 * 60 * 1000) {
+				if(animate && (requested === "home" || requested === "intro")) {
+					entrance = requested;
+				}
+				else if(animate && navigationType === "navigate" && !internalReferrer
+					&& now - lastIntro >= 10 * 60 * 1000) {
+					entrance = "intro";
+				}
+
+				if(entrance === "intro") {
 					sessionStorage.setItem("tendot-page-intro-at", String(now));
-					root.setAttribute("data-page-intro", "pending");
 				}
 			}
 			catch {}
 
-			// Reveal the content if the enhancement bundle cannot load.
-			setTimeout(() => {
-				root.removeAttribute("data-page-intro");
-				root.removeAttribute("data-home-entrance");
-				if(!root.hasAttribute("data-sections-ready")) {
-					root.removeAttribute("data-section-entrance");
+			if(entrance) {
+				root.setAttribute("data-home-entrance", "");
+				root.setAttribute("data-section-entrance", "");
+				if(entrance === "intro") {
+					root.setAttribute("data-page-intro", "pending");
 				}
-			}, 5000);
+
+				// Reveal the content if the enhancement bundle cannot load.
+				setTimeout(() => {
+					root.removeAttribute("data-page-intro");
+					root.removeAttribute("data-home-entrance");
+					if(!root.hasAttribute("data-sections-ready")) {
+						root.removeAttribute("data-section-entrance");
+					}
+				}, 5000);
+			}
 		}
 	</script>
 	<link rel="stylesheet" href="/style.css" />

@@ -95,6 +95,9 @@ pricing-area {
 			}
 
 			.price-knob {
+				@extend %d-focus-ring;
+				--theme-focus-color: transparent;
+				--theme-focus-offset: 4px;
 				position: absolute;
 				inset-block-start: 0;
 				inset-inline-start: calc(var(--price-progress) * 100%);
@@ -103,6 +106,18 @@ pricing-area {
 				block-size: var(--knob-size);
 				border-radius: 50%;
 				background: var(--tendot-red);
+				transition: outline-color 200ms ease;
+
+				@media (prefers-reduced-motion: no-preference) {
+					scale: 1;
+					transition:
+						scale 450ms cubic-bezier(0.34, 1.8, 0.4, 1),
+						outline-color 200ms ease;
+					transform:
+						translateY(calc(var(--knob-wobble, 0) * var(--knob-size) * -0.12))
+						rotate(calc(var(--knob-wobble, 0) * -24deg))
+						scale(calc(1 + var(--knob-wobble, 0) * 0.4), calc(1 - var(--knob-wobble, 0) * 0.25));
+				}
 			}
 
 			input {
@@ -132,9 +147,15 @@ pricing-area {
 				}
 			}
 
-			&:has(input:focus-visible) .price-knob {
-				@extend %d-focus-ring;
-				--theme-focus-color: var(--theme-color-text);
+			&:has(input:is(:hover, :focus)) .price-knob {
+				--theme-focus-color: var(--tendot-ink);
+			}
+
+			&:has(input:active) .price-knob {
+				@media (prefers-reduced-motion: no-preference) {
+					scale: 0.88;
+					transition-duration: 130ms, 200ms;
+				}
 			}
 		}
 
@@ -143,6 +164,8 @@ pricing-area {
 			flex-wrap: wrap;
 			justify-content: center;
 			row-gap: 6px;
+			interpolate-size: allow-keywords;
+			overflow: clip;
 			margin: clamp(3rem, 6cqw, 5.625rem) 0 2rem;
 			--reveal-delay: 320ms;
 
@@ -156,7 +179,9 @@ pricing-area {
 				}
 
 				@media (prefers-reduced-motion: no-preference) {
-					animation: price-person-arrive 250ms ease-out;
+					&[data-person-arrival] {
+						animation: price-person-arrive 250ms ease-out;
+					}
 				}
 			}
 		}

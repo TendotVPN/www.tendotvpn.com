@@ -42,6 +42,7 @@ async function turnOff(link) {
 		window.scrollTo({top: 0, behavior: "instant"});
 		try {
 			sessionStorage.clear();
+			sessionStorage.setItem("tendot-home-entrance", "intro");
 		}
 		catch {}
 
@@ -52,6 +53,11 @@ async function turnOff(link) {
 		destination.click();
 		return;
 	}
+
+	try {
+		sessionStorage.setItem("tendot-home-entrance", "home");
+	}
+	catch {}
 
 	window.location.assign(link.href);
 }

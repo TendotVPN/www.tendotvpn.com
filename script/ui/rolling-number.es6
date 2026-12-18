@@ -26,8 +26,8 @@ export function createRollingNumber(element, prefix = "") {
 		}
 	});
 
-	return value => {
-		if(value === previousValue) {
+	return (value, animate = true) => {
+		if(value === previousValue && animate) {
 			return;
 		}
 
@@ -63,7 +63,7 @@ export function createRollingNumber(element, prefix = "") {
 			}
 
 			column.digit = digit;
-			if(previousValue === null || reducedMotion.matches) {
+			if(previousValue === null || !animate || reducedMotion.matches) {
 				settle(column);
 				continue;
 			}

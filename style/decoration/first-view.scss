@@ -3,7 +3,7 @@
 	--flux-first-visible: 0;
 
 	@media (prefers-reduced-motion: no-preference) {
-		:root[data-section-entrance]:not([data-page-exit="content"]) & {
+		:root[data-section-entrance]:not([data-page-exit="content"]) &:not([data-entrance-skip]) {
 			--reveal-progress: calc(var(--flux-first-visible) * var(--sections-ready, 0));
 			opacity: var(--reveal-progress);
 			translate: 0 calc((1 - var(--reveal-progress)) * 0.75rem);
