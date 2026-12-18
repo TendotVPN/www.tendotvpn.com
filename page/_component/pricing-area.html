@@ -1,6 +1,94 @@
 <section id="pricing">
 	<h2 data-flux="flux-first-visible">Simple sums.</h2>
-	<p data-flux="flux-first-visible" class="price-rate">£6 per person per month.</p>
-	<p data-flux="flux-first-visible" class="price-example">For example, 25 people × £6 per person = <strong>£150 per month.</strong></p>
+	<output class="price-sum" for="pricing-people" aria-live="off" data-flux="flux-first-visible">
+		<span><b class="price-count">25</b><span class="price-people">People</span></span>
+		<span>×</span>
+		<span><data class="price-unit" value="6">£6</data><span>Per person</span></span>
+		<span>=</span>
+		<span><strong class="price-total">£150</strong><span>Per month</span></span>
+	</output>
+	<div class="price-ruler" data-flux="flux-first-visible" hidden>
+		<div class="price-ticks" aria-hidden="true">
+			<span>1</span>
+			<span>25</span>
+			<span>50</span>
+			<span>75</span>
+			<span>100</span>
+		</div>
+		<span class="price-knob" aria-hidden="true"></span>
+		<input id="pricing-people" aria-label="Team size" type="range" min="1" max="100" step="1" value="25" />
+	</div>
+	<div class="price-crowd" aria-hidden="true" data-flux="flux-first-visible" hidden></div>
+	<template class="price-poses">
+		<svg viewBox="0 0 32 50" fill="currentColor">
+			<circle cx="16" cy="10" r="5"></circle>
+			<rect x="11" y="17" width="10" height="17" rx="4"></rect>
+			<path fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M5 8L16 20 27 8M10 46L16 31 22 46"></path>
+		</svg>
+		<svg viewBox="0 0 32 50" fill="currentColor">
+			<circle cx="16" cy="10" r="5"></circle>
+			<rect x="11" y="17" width="10" height="17" rx="4"></rect>
+			<path fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M5 29L9 20H23L28 26M12 46L16 31 20 46M2 32h7v6H2z"></path>
+		</svg>
+		<svg viewBox="0 0 32 50" fill="currentColor">
+			<circle cx="16" cy="10" r="5"></circle>
+			<rect x="11" y="17" width="10" height="17" rx="4"></rect>
+			<path fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M7 21L10 29 24 25M13 46V32H19V46M24 25l3-9"></path>
+		</svg>
+		<svg viewBox="0 0 32 50" fill="currentColor">
+			<circle cx="16" cy="10" r="5"></circle>
+			<rect x="11" y="17" width="10" height="17" rx="4"></rect>
+			<path fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M7 30L10 20H22L26 12M12 46L16 31 20 46"></path>
+		</svg>
+		<svg viewBox="0 0 32 50" fill="currentColor">
+			<circle cx="16" cy="10" r="5"></circle>
+			<rect x="11" y="17" width="10" height="17" rx="4"></rect>
+			<path fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M5 14L9 21H23L27 14M4 39L16 31 28 39"></path>
+		</svg>
+		<svg viewBox="0 0 32 50" fill="currentColor">
+			<circle cx="16" cy="10" r="5"></circle>
+			<rect x="11" y="17" width="10" height="17" rx="4"></rect>
+			<path fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M8 27L10 20H22L25 29M16 31L28 33V46M5 23V36H17M6 36V46"></path>
+		</svg>
+		<svg viewBox="0 0 32 50" fill="currentColor">
+			<circle cx="16" cy="10" r="5"></circle>
+			<rect x="11" y="17" width="10" height="17" rx="4"></rect>
+			<path fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M7 28L10 20H22L26 30M16 31L8 45M16 31L23 43 29 39"></path>
+		</svg>
+		<svg viewBox="0 0 32 50" fill="currentColor">
+			<circle cx="16" cy="10" r="5"></circle>
+			<rect x="11" y="17" width="10" height="17" rx="4"></rect>
+			<path fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M3 22H11M21 22H29M12 46V32M20 46V32"></path>
+		</svg>
+		<svg viewBox="0 0 32 50" fill="currentColor">
+			<circle cx="16" cy="10" r="5"></circle>
+			<rect x="11" y="17" width="10" height="17" rx="4"></rect>
+			<path fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M11 21L5 15 10 10M21 21L27 30M12 32L8 46M20 32L23 46"></path>
+		</svg>
+		<svg viewBox="0 0 32 50" fill="currentColor">
+			<circle cx="16" cy="10" r="5"></circle>
+			<rect x="11" y="17" width="10" height="17" rx="4"></rect>
+			<path fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M9 20L5 25 12 30M23 20L27 25 20 30M12 46L16 32 20 46"></path>
+		</svg>
+		<svg viewBox="0 0 32 50" fill="currentColor">
+			<circle cx="16" cy="10" r="5"></circle>
+			<rect x="11" y="17" width="10" height="17" rx="4"></rect>
+			<path fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M4 17L8 24 12 20M20 20L25 15 27 5M12 32L8 46M20 32L24 46"></path>
+		</svg>
+		<svg viewBox="0 0 32 50" fill="currentColor">
+			<circle cx="16" cy="10" r="5"></circle>
+			<rect x="11" y="17" width="10" height="17" rx="4"></rect>
+			<path fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M10 20L5 30 2 26M22 20L28 24 30 18M12 32L9 46M20 32L22 46"></path>
+		</svg>
+	</template>
+	<template class="price-wheelchair">
+		<svg class="wheelchair-user" viewBox="0 0 32 50" fill="currentColor">
+			<circle cx="17" cy="9" r="5"></circle>
+			<rect x="12" y="16" width="9" height="15" rx="4"></rect>
+			<circle cx="11" cy="37" r="9" fill="none" stroke="currentColor" stroke-width="3.6"></circle>
+			<path fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M18 20L24 28H14M7 22V30H23L28 42H30"></path>
+			<circle cx="29" cy="46" r="2"></circle>
+		</svg>
+	</template>
 	<p data-flux="flux-first-visible" class="actions"><a class="cta" href="/help/">Get started</a></p>
 </section>

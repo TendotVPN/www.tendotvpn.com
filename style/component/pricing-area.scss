@@ -1,3 +1,5 @@
+@use "sass:math";
+@use "../../node_modules/flair/style/lib/flair";
 @use "../pattern/section-frame";
 @use "../decoration/first-view";
 
@@ -10,40 +12,166 @@ pricing-area {
 		border-block-start: 1px solid var(--tendot-border-soft);
 		margin-inline: var(--tendot-gutter);
 		padding-inline: 0;
+		container-type: inline-size;
 
 		[data-flux~="flux-first-visible"] {
 			@extend %d-first-view;
 		}
 
-		> p {
-			@for $index from 2 through 4 {
-				&:nth-child(#{$index}) {
-					--reveal-delay: #{80ms + ($index - 1) * 80ms};
+		.price-sum {
+			display: flex;
+			align-items: start;
+			justify-content: space-between;
+			font-family: var(--theme-font-heading);
+			font-weight: 700;
+			font-size: clamp(2rem, 14cqw, 11rem);
+			letter-spacing: -0.075em;
+			line-height: 1;
+			text-align: center;
+			margin-block: 4cqw;
+			--reveal-delay: 160ms;
+
+			> span > span {
+				display: block;
+				font-size: clamp(0.75rem, 2.8cqw, 2.25rem);
+				letter-spacing: -0.04em;
+				margin-block-start: 1cqw;
+			}
+
+			.price-total {
+				color: var(--tendot-red);
+				font-weight: inherit;
+			}
+		}
+
+		.price-ruler {
+			--knob-size: clamp(46px, 6.5cqw, 86px);
+			--reveal-delay: 240ms;
+			position: relative;
+			block-size: var(--knob-size);
+			margin: 6cqw calc(var(--knob-size) / 2) 0;
+			font-family: var(--theme-font-heading);
+			font-size: clamp(0.875rem, 2cqw, 1.625rem);
+			font-weight: 700;
+
+			&::before {
+				content: "";
+				position: absolute;
+				inset: 32% 0;
+				background: linear-gradient(90deg, var(--theme-color-text) 2px, transparent 2px) 0 0 / calc(100% / 33) 100%;
+
+				@media (width > flair.$break-nav) {
+					background-size: calc(100% / 99) 100%;
+				}
+			}
+
+			.price-ticks > span {
+				position: absolute;
+				inset-block-start: 20%;
+				translate: -50% 0;
+				text-align: center;
+				white-space: nowrap;
+
+				@each $index, $position in (1: 1, 2: 25, 3: 50, 4: 75, 5: 100) {
+					&:nth-child(#{$index}) {
+						inset-inline-start: math.percentage(math.div($position - 1, 99));
+					}
+				}
+
+				&::before {
+					content: "";
+					display: block;
+					inline-size: 4px;
+					block-size: calc(var(--knob-size) * 0.6);
+					margin: 0 auto 10px;
+					border-radius: 5px;
+					background: var(--theme-color-text);
+				}
+			}
+
+			.price-knob {
+				position: absolute;
+				inset-block-start: 0;
+				inset-inline-start: calc(var(--price-progress) * 100%);
+				translate: -50% 0;
+				inline-size: var(--knob-size);
+				block-size: var(--knob-size);
+				border-radius: 50%;
+				background: var(--tendot-red);
+			}
+
+			input {
+				@extend %o-range;
+				position: absolute;
+				inset: 0 auto auto calc(var(--knob-size) / -2);
+				inline-size: calc(100% + var(--knob-size));
+				block-size: 100%;
+				opacity: 0;
+				appearance: none;
+				cursor: grab;
+
+				&:active {
+					cursor: grabbing;
+				}
+
+				&::-webkit-slider-thumb {
+					appearance: none;
+					inline-size: var(--knob-size);
+					block-size: var(--knob-size);
+				}
+
+				&::-moz-range-thumb {
+					inline-size: var(--knob-size);
+					block-size: var(--knob-size);
+					border: 0;
+				}
+			}
+
+			&:has(input:focus-visible) .price-knob {
+				@extend %d-focus-ring;
+				--theme-focus-color: var(--theme-color-text);
+			}
+		}
+
+		.price-crowd {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			row-gap: 6px;
+			margin: clamp(3rem, 6cqw, 5.625rem) 0 2rem;
+			--reveal-delay: 320ms;
+
+			> svg {
+				inline-size: 7.6%;
+				block-size: auto;
+				aspect-ratio: 32 / 50;
+
+				@media (width > flair.$break-nav) {
+					inline-size: 4%;
+				}
+
+				@media (prefers-reduced-motion: no-preference) {
+					animation: price-person-arrive 250ms ease-out;
 				}
 			}
 		}
 
-		.price-rate {
-			font-size: clamp(1.5rem, 3vw, 2.5rem);
-		}
-
-		.price-example {
-			font-family: var(--theme-font-heading);
-			max-inline-size: none;
-			margin-block: 2rem;
-			font-size: clamp(1.5rem, 3vw, 3rem);
-
-			strong {
-				color: var(--tendot-red);
-				display: block;
-				font-size: clamp(2.5rem, 6vw, 6rem);
-				line-height: 1.15;
-			}
-		}
-
 		.actions {
+			--reveal-delay: 400ms;
 			max-inline-size: none;
 			text-align: end;
+		}
+	}
+
+	@keyframes price-person-arrive {
+		from {
+			transform: translateY(-12px);
+			opacity: 0;
+		}
+
+		to {
+			transform: translateY(0);
+			opacity: 1;
 		}
 	}
 }
