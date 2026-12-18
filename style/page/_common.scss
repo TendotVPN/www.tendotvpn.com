@@ -36,6 +36,10 @@ body {
 			justify-self: start;
 			text-align: start;
 
+			@media (width > flair.$break-nav) {
+				align-self: last baseline;
+			}
+
 			> .copyright {
 				margin: 0.75rem 0 0;
 				font-size: 0.875rem;
@@ -54,6 +58,10 @@ body {
 
 		> theme-switcher {
 			grid-area: theme;
+
+			@media (width > flair.$break-nav) {
+				align-self: last baseline;
+			}
 		}
 	}
 

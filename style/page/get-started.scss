@@ -1,0 +1,9 @@
+@use "../../node_modules/flair/style/lib/flair";
+
+main.get-started {
+	> form {
+		@extend %p-form-fields;
+		max-inline-size: 36rem;
+		margin-block-start: 2rem;
+	}
+}

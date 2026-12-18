@@ -60,6 +60,17 @@
 	--tendot-gutter: max(6%, calc((100% - 80rem) / 2));
 	--tendot-section-space: clamp(4rem, 7vw, 7rem);
 
+	main.get-started > form > label {
+		--theme-control-background: var(--tendot-white);
+		--theme-control-background-focus: var(--tendot-white);
+		--theme-control-background-active: var(--tendot-white);
+		--theme-control-text: var(--tendot-ink);
+
+		> input, > select, > textarea {
+			color-scheme: light;
+		}
+	}
+
 	.access-picker {
 		--theme-button-background: var(--tendot-ink);
 		--theme-button-background-hover: var(--tendot-red-hover);

@@ -12,7 +12,7 @@ theme-switcher {
 
 	> div {
 		display: flex;
-		align-items: center;
+		align-items: baseline;
 		justify-content: center;
 		gap: 0.25rem;
 		color: var(--theme-color-muted);
