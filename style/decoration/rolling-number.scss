@@ -1,0 +1,36 @@
+@use "../../node_modules/flair/style/lib/decoration/visually-hidden";
+
+%d-rolling-number {
+	.counter-value {
+		@extend %d-visually-hidden;
+	}
+
+	.counter-display {
+		display: inline-flex;
+		vertical-align: top;
+		white-space: nowrap;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.counter-digits {
+		display: inline-flex;
+		letter-spacing: 0;
+	}
+
+	.counter-digit {
+		display: block;
+		inline-size: 1ch;
+		block-size: 1em;
+		overflow: hidden;
+	}
+
+	.counter-strip, .counter-strip > span {
+		display: block;
+	}
+
+	.counter-strip > span {
+		block-size: 1em;
+		line-height: 1;
+		text-align: center;
+	}
+}

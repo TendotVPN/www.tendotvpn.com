@@ -2,6 +2,7 @@
 @use "../../node_modules/flair/style/lib/flair";
 @use "../pattern/section-frame";
 @use "../decoration/first-view";
+@use "../decoration/rolling-number";
 
 pricing-area {
 	display: block;
@@ -41,6 +42,10 @@ pricing-area {
 			.price-total {
 				color: var(--tendot-red);
 				font-weight: inherit;
+			}
+
+			.price-count, .price-total {
+				@extend %d-rolling-number;
 			}
 		}
 

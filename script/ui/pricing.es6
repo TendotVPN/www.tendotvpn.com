@@ -1,3 +1,5 @@
+import {createRollingNumber} from "./rolling-number.es6";
+
 const pricing = document.querySelector("pricing-area");
 
 if(pricing) {
@@ -11,14 +13,16 @@ if(pricing) {
 	const poses = [...pricing.querySelector(".price-poses").content.children];
 	const wheelchair = pricing.querySelector(".price-wheelchair").content.firstElementChild;
 	const wheelchairPosition = 35;
+	const updateCount = createRollingNumber(count);
+	const updateTotal = createRollingNumber(total, "£");
 
 	function updatePrice() {
 		const people = slider.valueAsNumber;
 		const monthlyPrice = `£${people * pricePerPerson}`;
 		const noun = people === 1 ? "person" : "people";
-		count.textContent = String(people);
+		updateCount(people);
 		unit.textContent = people === 1 ? "Person" : "People";
-		total.textContent = monthlyPrice;
+		updateTotal(people * pricePerPerson);
 		slider.setAttribute("aria-valuetext", `${people} ${noun}, ${monthlyPrice} per month`);
 		ruler.style.setProperty("--price-progress", (people - slider.min) / (slider.max - slider.min));
 
