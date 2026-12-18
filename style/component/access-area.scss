@@ -16,20 +16,88 @@ access-area {
 
 		.access-examples {
 			display: grid;
-			gap: 1rem;
-			margin-block-start: 2rem;
+			gap: 1.5rem;
+			margin-block-start: 2.8125rem;
 			align-items: start;
 
-			> details {
-				@for $index from 1 through 3 {
-					&:nth-child(#{$index}) {
-						--reveal-delay: #{80ms + $index * 80ms};
+			@media (width > flair.$break-nav) {
+				grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+				gap: 6%;
+			}
+
+			@each $colleague in alice, ben, jules {
+				&:has(input[value="#{$colleague}"]:checked) .access-route[data-colleague="#{$colleague}"] {
+					display: block;
+				}
+			}
+
+			.access-picker {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.625rem;
+				min-inline-size: 0;
+				margin: 0;
+				padding: 0;
+				border: 0;
+				--reveal-delay: 160ms;
+				--theme-button-font-size: 1rem;
+				--theme-button-padding-block: 0.75rem;
+				--theme-button-padding-inline: 1rem;
+
+				@media (width > flair.$break-nav) {
+					flex-direction: column;
+					--theme-button-font-size: 1.125rem;
+					--theme-button-padding-block: 1rem;
+					--theme-button-padding-inline: 1.75rem;
+				}
+
+				> legend, input {
+					@extend %d-visually-hidden;
+				}
+
+				> label {
+					@extend %o-button;
+					position: relative;
+					justify-content: start;
+
+					&:has(input:checked) {
+						background: var(--theme-button-background-hover);
+					}
+
+					&:has(input:focus-visible) {
+						@extend %d-focus-ring;
 					}
 				}
 			}
 
-			@media (width > flair.$break-nav) {
-				grid-template-columns: repeat(3, 1fr);
+			.access-routes {
+				min-inline-size: 0;
+				--reveal-delay: 240ms;
+
+				.access-route {
+					display: none;
+
+					> h3 {
+						font-size: clamp(1.4375rem, 3vw, 3.125rem);
+						line-height: 1.1;
+						letter-spacing: -0.04em;
+						margin: 0;
+
+						&::before {
+							content: "";
+							display: inline-block;
+							inline-size: 0.6em;
+							block-size: 0.6em;
+							margin-inline-end: 0.4em;
+							border-radius: 50%;
+							background: var(--tendot-red-bright);
+						}
+					}
+
+					> p {
+						margin-block: 0.75rem 1.5rem;
+					}
+				}
 			}
 		}
 	}

@@ -3,6 +3,7 @@
 	--tendot-paper: #fffaf6;
 	--tendot-white: #fff;
 	--tendot-red: #ed0027;
+	--tendot-red-bright: #ff183d;
 	--tendot-red-hover: #ce0023;
 	--tendot-red-dark: #c00021;
 	--tendot-red-off: #96364a;
@@ -52,6 +53,16 @@
 	--theme-link-hover-thickness: 2px;
 	--tendot-gutter: max(6%, calc((100% - 80rem) / 2));
 	--tendot-section-space: clamp(4rem, 7vw, 7rem);
+
+	.access-picker {
+		--theme-button-background: var(--tendot-ink);
+		--theme-button-background-hover: var(--tendot-red-hover);
+		--theme-button-background-active: var(--tendot-red-dark);
+		--theme-button-text: var(--tendot-white);
+		--theme-button-border: color-mix(in srgb, var(--tendot-white) 25%, transparent);
+		--theme-button-border-hover: var(--theme-button-border);
+		--theme-focus-color: var(--tendot-white);
+	}
 
 	theme-switcher {
 		--theme-button-font-size: 0.75rem;
