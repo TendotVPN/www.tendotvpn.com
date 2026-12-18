@@ -9,18 +9,32 @@ body {
 	background: var(--theme-color-page);
 
 	> footer {
-		flex-wrap: wrap;
+		display: grid;
+		grid-template-areas: "navigation" "theme" "brand";
+		grid-template-columns: minmax(0, 1fr);
+
+		@media (width > flair.$break-nav) {
+			grid-template-areas: "brand navigation" "brand theme";
+			grid-template-columns: minmax(0, 1fr) auto;
+		}
 
 		> .footer-brand, > nav {
 			@extend %d-first-view;
 		}
 
-		> .footer-brand {
-			text-align: center;
+		> nav > .legal-links {
+			margin-block-start: 0.5rem;
 
 			@media (width > flair.$break-nav) {
-				text-align: start;
+				justify-content: end;
 			}
+		}
+
+		> .footer-brand {
+			grid-area: brand;
+			align-self: end;
+			justify-self: start;
+			text-align: start;
 
 			> .copyright {
 				margin: 0.75rem 0 0;
@@ -28,10 +42,30 @@ body {
 				color: var(--theme-color-muted);
 			}
 		}
+
+		> nav {
+			grid-area: navigation;
+			justify-self: center;
+
+			@media (width > flair.$break-nav) {
+				justify-self: end;
+			}
+		}
+
+		> theme-switcher {
+			grid-area: theme;
+		}
 	}
 
 	> header {
 		@extend %d-header-entrance;
+		display: flex;
+		flex-direction: column;
+
+		@media (width > flair.$break-nav) {
+			flex-direction: row;
+			justify-content: space-between;
+		}
 
 		> a, > nav {
 			transition: opacity 300ms ease;
@@ -50,16 +84,12 @@ body {
 
 	> header,
 	> footer {
-		display: flex;
-		flex-direction: column;
 		align-items: center;
 		gap: 1rem;
 		padding: 1.5rem var(--tendot-gutter);
 		background: var(--theme-color-page);
 
 		@media (width > flair.$break-nav) {
-			flex-direction: row;
-			justify-content: space-between;
 			padding-block: 2rem;
 		}
 
