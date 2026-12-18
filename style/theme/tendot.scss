@@ -2,6 +2,12 @@
 	--tendot-ink: #04122d;
 	--tendot-paper: #fffaf6;
 	--tendot-white: #fff;
+	--tendot-grid-dot: color-mix(in srgb, var(--tendot-white) 27%, transparent);
+	--tendot-led-cyan: #35d9ff;
+	--tendot-led-green: #88f06b;
+	--tendot-led-amber: #ffd45c;
+	--tendot-led-pink: #ff80d9;
+	--tendot-led-violet: #a996ff;
 	--tendot-red: #ed0027;
 	--tendot-red-bright: #ff183d;
 	--tendot-red-hover: #ce0023;

@@ -51,13 +51,18 @@
 				}
 
 				// Reveal the content if the enhancement bundle cannot load.
-				setTimeout(() => {
+				const revealContent = () => {
 					root.removeAttribute("data-page-intro");
 					root.removeAttribute("data-home-entrance");
 					if(!root.hasAttribute("data-sections-ready")) {
 						root.removeAttribute("data-section-entrance");
 					}
-				}, 5000);
+				};
+				let entranceTimeout = setTimeout(revealContent, 5000);
+				root.addEventListener("tendot:home-entrance-start", () => {
+					clearTimeout(entranceTimeout);
+					entranceTimeout = setTimeout(revealContent, 5000);
+				}, {once: true});
 			}
 		}
 	</script>

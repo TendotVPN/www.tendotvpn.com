@@ -1,3 +1,4 @@
+@use "../../node_modules/flair/style/lib/flair";
 @use "../pattern/section-frame";
 @use "../decoration/hero-entrance";
 
@@ -17,14 +18,52 @@ hero-area {
 		}
 
 		.network-diagram {
+			position: relative;
+			isolation: isolate;
 			margin: 3rem auto 0;
 			max-inline-size: 66rem;
 
-			svg {
+			&::before {
+				content: "";
+				position: absolute;
+				inset: 0;
+				z-index: -1;
+				background: radial-gradient(circle, var(--tendot-grid-dot) 1px, transparent 1.2px) center / 26px 26px;
+				mask-image: linear-gradient(90deg, transparent, #000 18% 82%, transparent);
+				pointer-events: none;
+			}
+
+			> svg {
 				display: block;
 				inline-size: 100%;
 				block-size: auto;
+				aspect-ratio: 420 / 380;
 				overflow: visible;
+				--network-layout: mobile;
+
+				@media (width > flair.$break-nav) {
+					aspect-ratio: 3 / 1;
+					--network-layout: desktop;
+				}
+
+				&[data-network-ready] .network-route {
+					opacity: 0;
+				}
+			}
+
+			.network-route {
+				stroke-dasharray: 1 9;
+				stroke-width: 2;
+			}
+
+			.network-dot, .network-leds {
+				fill: currentColor;
+				stroke: none;
+			}
+
+			.network-dot, .network-laptop > use, .network-leds > circle {
+				transform-box: fill-box;
+				transform-origin: center;
 			}
 
 			.network-node {

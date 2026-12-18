@@ -2,20 +2,24 @@ const root = document.documentElement;
 const svg = document.querySelector("hero-area .network-diagram > svg");
 
 if(root.hasAttribute("data-home-entrance") && svg) {
-	const scene = svg.querySelector(".network-scene");
-	scene.addEventListener("transitionstart", event => {
-		if(event.target === scene && event.propertyName === "opacity") {
+	const routes = svg.querySelectorAll(".network-route-reveal");
+	const wires = svg.querySelector(".network-wires");
+	wires.style.setProperty("--last-route-order", routes.length - 1);
+
+	// Sequence sections from the visible group, rather than an SVG mask in defs.
+	wires.addEventListener("transitionstart", event => {
+		if(event.target === wires && event.propertyName === "opacity") {
 			revealSectionBackgrounds();
 		}
 	});
-	for(const eventName of ["transitionend", "transitioncancel"]) {
-		scene.addEventListener(eventName, event => {
-			if(event.target === scene && event.propertyName === "opacity") {
-				revealSectionBackgrounds();
-				revealSections();
-			}
-		});
-	}
+	wires.addEventListener("transitionend", event => {
+		if(event.target === wires && event.propertyName === "opacity") {
+			revealSectionBackgrounds();
+			revealSections();
+			root.removeAttribute("data-home-entrance");
+			root.removeAttribute("data-page-intro");
+		}
+	});
 
 	const bounds = svg.getBoundingClientRect();
 	const unitsPerPixel = svg.viewBox.baseVal.width / bounds.width;
@@ -29,6 +33,11 @@ if(root.hasAttribute("data-home-entrance") && svg) {
 	// Commit the starting position before Flux starts the entrance transitions.
 	core.getBoundingClientRect();
 	core.style.removeProperty("transition");
+	for(const route of routes) {
+		getComputedStyle(route).strokeDashoffset;
+	}
+	getComputedStyle(svg.parentElement, "::before").clipPath;
+	root.dispatchEvent(new Event("tendot:home-entrance-start"));
 
 	if(root.hasAttribute("data-page-intro")) {
 		void revealPage(svg);
