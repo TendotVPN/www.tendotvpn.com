@@ -1,0 +1,13 @@
+main.content-page.help {
+	> h1 {
+		max-inline-size: none;
+	}
+
+	p {
+		max-inline-size: 52rem;
+	}
+
+	> section {
+		margin-block-start: 3rem;
+	}
+}

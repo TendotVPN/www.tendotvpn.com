@@ -1,0 +1,10 @@
+main.content-page.about {
+	> p, > h2 {
+		max-inline-size: 65ch;
+	}
+
+	> h2 {
+		margin-block-start: 3rem;
+		font-size: clamp(1.75rem, 3vw, 2.75rem);
+	}
+}

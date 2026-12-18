@@ -1,0 +1,13 @@
+<div class="articles-grid">
+	<article class="articles-card" data-list="articles" data-bind:data-category="categorySlug">
+		<a data-bind:href="url">
+			<img class="article-picture" data-bind:src="cover" alt="" width="377" height="254" />
+			<div class="article-meta">
+				<span class="article-category" data-bind:text="categoryLabel"></span>
+				<time data-bind:datetime="publishedDate" data-bind:text="publishedLabel"></time>
+			</div>
+			<h2 class="article-title" data-bind:text="title"></h2>
+			<p class="article-summary" data-bind:text="summary"></p>
+		</a>
+	</article>
+</div>

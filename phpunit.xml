@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="vendor/autoload.php" cacheDirectory="cache/phpunit" failOnWarning="true">
+	<testsuites>
+		<testsuite name="Unit">
+			<directory>test/phpunit</directory>
+		</testsuite>
+		<testsuite name="Integration">
+			<directory>test/integration</directory>
+		</testsuite>
+	</testsuites>
+</phpunit>

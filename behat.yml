@@ -1,0 +1,8 @@
+default:
+  suites:
+    news:
+      paths: [test/behat/features]
+      contexts:
+        - FeatureContext
+  autoload:
+    '': '%paths.base%/test/behat/bootstrap'

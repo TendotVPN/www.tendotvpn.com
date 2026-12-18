@@ -60,6 +60,12 @@
 	--tendot-gutter: max(6%, calc((100% - 80rem) / 2));
 	--tendot-section-space: clamp(4rem, 7vw, 7rem);
 
+	main.news-page .articles-filters a[data-selected="true"] {
+		--theme-button-background: var(--pal-1);
+		--theme-button-background-hover: var(--pal-5);
+		--theme-button-text: var(--pal-2);
+	}
+
 	main.get-started > form > label {
 		--theme-control-background: var(--tendot-white);
 		--theme-control-background-focus: var(--tendot-white);

@@ -1,0 +1,51 @@
+@use "../../node_modules/flair/style/lib/flair";
+@use "../pattern/article-meta";
+
+articles-cards {
+	display: block;
+
+	> .articles-grid {
+		@extend %l-grid;
+		--theme-grid-gap: var(--theme-border-width);
+		--theme-grid-min: 25rem;
+		--theme-grid-columns: 3;
+		// Keep the same card width when a page contains fewer than three posts.
+		grid-template-columns: repeat(
+			auto-fill,
+			minmax(
+				min(100%, max(
+					var(--theme-grid-min),
+					calc((100% - (var(--theme-grid-columns) - 1) * var(--theme-grid-gap)) / var(--theme-grid-columns))
+				)),
+				1fr
+			)
+		);
+		background: var(--theme-color-surface);
+		border-block: var(--theme-border-width) solid var(--theme-color-border);
+	}
+
+	.articles-card {
+		@extend %o-article-preview;
+		--theme-surface-radius: 0;
+		--theme-surface-padding: clamp(1.5rem, 3vw, 2.5rem);
+		--theme-stack-gap: 1.25rem;
+		--theme-article-title-size: 1.75rem;
+		border: 0;
+		border-inline-end: var(--theme-border-width) solid var(--theme-color-border);
+		background: var(--theme-color-surface);
+
+		.article-picture {
+			block-size: auto;
+			aspect-ratio: 377 / 254;
+			object-fit: contain;
+		}
+
+		.article-meta {
+			@extend %p-article-meta;
+		}
+
+		.article-summary {
+			font-size: 1rem;
+		}
+	}
+}

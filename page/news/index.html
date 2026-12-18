@@ -1,0 +1,36 @@
+<main id="main-content" class="news-page">
+	<section class="page-hero" aria-labelledby="articles-heading">
+		<h1 id="articles-heading">Guides, ideas<br /> and updates</h1>
+		<p class="hero-tagline">Notes from building Tendot, guides for getting connected, and what’s coming next.</p>
+	</section>
+	<section class="articles-area" id="articles-results" aria-label="Articles">
+		<div class="section-box">
+			<div class="articles-toolbar">
+				<nav class="articles-filters" aria-label="Filter articles by category">
+					<ul>
+						<li data-list="articles-filters"><a data-bind:href="url" data-bind:data-selected="selected" data-bind:aria-label="description" data-bind:text="label">All</a></li>
+					</ul>
+				</nav>
+			</div>
+			<p class="articles-status" role="status" data-bind:text="resultSummary"></p>
+			<articles-cards data-bind:hidden="?!hasArticles" />
+			<p class="articles-unavailable" data-bind:hidden="?!newsUnavailable">We can’t load the news just now. You can <a href="https://github.com/orgs/TendotVPN/discussions/categories/announcements">read our announcements on GitHub</a>.</p>
+			<p class="articles-empty" data-bind:hidden="?!showEmpty">No articles in this category. <a href="/news/#articles-results">View all articles</a>.</p>
+		</div>
+		<nav class="articles-pagination" aria-label="Article pages" data-bind:hidden="?!hasPagination">
+			<ul>
+				<li class="pagination-previous"><a class="page-link articles-previous" aria-label="Previous page"><span aria-hidden="true">→</span></a></li>
+				<li data-list="articles-pages" data-bind:style="position"><a class="page-link" data-bind:href="url" data-bind:aria-current="current" data-bind:aria-label="label" data-bind:text="number">1</a></li>
+				<li class="pagination-more" data-bind:hidden="?!hasMorePages" data-bind:style="pagePickerPosition">
+					<details class="page-picker">
+						<summary class="page-link" data-bind:aria-label="pagePickerLabel">…</summary>
+						<ol class="disclosure-content" aria-label="All article pages" tabindex="0">
+							<li data-list="articles-all-pages"><a class="page-link" data-bind:href="url" data-bind:aria-current="current" data-bind:aria-label="label" data-bind:text="number">1</a></li>
+						</ol>
+					</details>
+				</li>
+				<li class="pagination-next"><a class="page-link articles-next" aria-label="Next page"><span aria-hidden="true">→</span></a></li>
+			</ul>
+		</nav>
+	</section>
+</main>

@@ -1,0 +1,48 @@
+<main id="main-content" class="news-page article-page">
+	<nav class="article-breadcrumbs" aria-label="Breadcrumb">
+		<ol>
+			<li><a href="/news/">News</a></li>
+			<li><span class="separator" aria-hidden="true">/</span><span aria-current="page" data-bind:text="title"></span></li>
+		</ol>
+	</nav>
+	<article class="article-frame" aria-labelledby="article-title">
+		<header class="article-header" data-bind:data-category="categorySlug">
+			<div class="article-heading">
+				<div class="article-meta">
+					<span class="article-category" data-bind:text="categoryLabel"></span>
+					<time data-bind:datetime="publishedDate" data-bind:text="publishedLabel"></time>
+				</div>
+				<h1 id="article-title" data-bind:text="title"></h1>
+				<p class="article-lead" data-bind:text="summary"></p>
+			</div>
+			<div class="article-hero-art"><img class="article-picture" data-bind:src="cover" alt="" width="377" height="254" /></div>
+		</header>
+		<div class="article-reading-frame">
+			<div class="article-layout">
+				<aside class="article-sidebar" data-bind:hidden="?!content.contents">
+					<nav class="article-contents" aria-labelledby="article-contents-heading">
+						<h2 id="article-contents-heading">In this article</h2>
+						<ol>
+							<li data-list="article-contents">
+								<a data-bind:href="url" data-bind:text="label">Heading</a>
+							</li>
+						</ol>
+					</nav>
+				</aside>
+				<div class="article-prose reading-content" data-bind:html="content.html"></div>
+			</div>
+		</div>
+	</article>
+
+
+	<section class="articles-area related-articles" aria-labelledby="related-heading" data-bind:hidden="?!relatedCount">
+		<div class="section-box">
+			<header class="related-header">
+				<h2 id="related-heading">Don’t miss these</h2>
+				<a href="/news/">See all<span class="visually-hidden"> articles</span></a>
+			</header>
+
+			<articles-cards />
+		</div>
+	</section>
+</main>

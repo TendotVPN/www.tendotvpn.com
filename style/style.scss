@@ -6,13 +6,17 @@
 @use "font/space-grotesk";
 @use "font/ibm-plex-sans";
 @use "page/common";
+@use "page/about";
 @use "page/get-started";
+@use "page/help";
+@use "page/news";
 @use "component/hero-area";
 @use "component/introduction-area";
 @use "component/access-area";
 @use "component/controls-area";
 @use "component/pricing-area";
 @use "component/theme-switcher";
+@use "component/articles-cards";
 
 :root {
 	@extend %d-page-intro;
@@ -20,6 +24,10 @@
 	@include base.base;
 	@include tendot.tendot;
 	--home-entrance-progress: var(--flux-first-visible, 0);
+
+	@media (prefers-reduced-motion: no-preference) {
+		scroll-behavior: smooth;
+	}
 
 	&[data-sections-ready] {
 		--sections-ready: 1;
