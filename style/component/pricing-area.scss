@@ -1,13 +1,27 @@
 @use "../pattern/section-frame";
+@use "../decoration/first-view";
 
 pricing-area {
 	display: block;
+	background: var(--theme-color-page);
 
 	> section {
 		@extend %p-section-frame;
-		border-block-start: 1px solid;
+		border-block-start: 1px solid var(--tendot-border-soft);
 		margin-inline: var(--tendot-gutter);
 		padding-inline: 0;
+
+		[data-flux~="flux-first-visible"] {
+			@extend %d-first-view;
+		}
+
+		> p {
+			@for $index from 2 through 4 {
+				&:nth-child(#{$index}) {
+					--reveal-delay: #{80ms + ($index - 1) * 80ms};
+				}
+			}
+		}
 
 		.price-rate {
 			font-size: clamp(1.5rem, 3vw, 2.5rem);
@@ -20,6 +34,7 @@ pricing-area {
 			font-size: clamp(1.5rem, 3vw, 3rem);
 
 			strong {
+				color: var(--tendot-red);
 				display: block;
 				font-size: clamp(2.5rem, 6vw, 6rem);
 				line-height: 1.15;

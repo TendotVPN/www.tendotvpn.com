@@ -1,13 +1,27 @@
 @use "../../node_modules/flair/style/lib/flair";
 @use "../pattern/section-frame";
+@use "../decoration/first-view";
 
 controls-area {
 	display: block;
+	background: var(--theme-color-page);
 
 	> section {
 		@extend %p-section-frame;
 		display: grid;
 		gap: 2rem;
+
+		[data-flux~="flux-first-visible"] {
+			@extend %d-first-view;
+		}
+
+		> div > details {
+			@for $index from 1 through 3 {
+				&:nth-child(#{$index}) {
+					--reveal-delay: #{80ms + $index * 80ms};
+				}
+			}
+		}
 
 		@media (width > flair.$break-nav) {
 			grid-template-columns: 1fr 1fr;

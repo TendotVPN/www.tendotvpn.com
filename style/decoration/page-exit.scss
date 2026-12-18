@@ -1,0 +1,40 @@
+%d-page-exit {
+	&[data-page-exit="page"] {
+		background: Canvas;
+
+		> body {
+			opacity: 0;
+			transition: opacity 350ms ease;
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			> body {
+				transition: none;
+			}
+		}
+	}
+
+	&[data-page-exit="content"] > body {
+		> header > a, > header > nav,
+		> main.content-page > *,
+		> main > hero-area > section > *,
+		> main > * [data-flux~="flux-first-visible"],
+		> footer > a, > footer > nav {
+			opacity: 0;
+			transition: opacity 300ms ease;
+
+			@media (prefers-reduced-motion: reduce) {
+				transition: none;
+			}
+		}
+
+		> main > * > section {
+			border-color: transparent;
+			transition: border-color 300ms ease;
+
+			@media (prefers-reduced-motion: reduce) {
+				transition: none;
+			}
+		}
+	}
+}

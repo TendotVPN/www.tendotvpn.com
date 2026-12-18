@@ -1,13 +1,23 @@
 @mixin tendot {
 	color-scheme: light;
-	--theme-color-text: #000;
+	--tendot-ink: #04122d;
+	--tendot-paper: #fffaf6;
+	--tendot-white: #fff;
+	--tendot-intro-background: var(--tendot-white);
+	--tendot-red: #ed0027;
+	--tendot-red-hover: #ce0023;
+	--tendot-red-dark: #c00021;
+	--tendot-red-off: #96364a;
+	--tendot-border: #818896;
+	--tendot-border-soft: #bbc0c9;
+	--theme-color-text: var(--tendot-ink);
 	--theme-color-heading: var(--theme-color-text);
-	--theme-color-page: #fff;
-	--theme-color-surface: #fff;
+	--theme-color-page: var(--tendot-paper);
+	--theme-color-surface: var(--tendot-paper);
 	--theme-color-primary: var(--theme-color-text);
-	--theme-color-accent: var(--theme-color-text);
-	--theme-color-ui-contrast: var(--theme-color-surface);
-	--theme-color-border: currentColor;
+	--theme-color-accent: var(--tendot-red);
+	--theme-color-ui-contrast: var(--tendot-white);
+	--theme-color-border: var(--tendot-border);
 	--theme-color-surface-disabled: #eee;
 	--theme-color-muted: #444;
 	--theme-selection-background: #888;
@@ -22,6 +32,14 @@
 	--theme-button-padding-block: 1rem;
 	--theme-button-padding-inline: 1.75rem;
 	--theme-button-weight: 700;
+	--theme-control-transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+	--theme-button-primary-background: var(--tendot-ink);
+	--theme-button-primary-text: var(--tendot-white);
+	--theme-button-primary-border: transparent;
+	--theme-button-primary-background-hover: var(--tendot-red-hover);
+	--theme-button-primary-background-active: var(--tendot-red-dark);
+	--theme-button-primary-text-hover: var(--tendot-white);
+	--theme-link-color: var(--tendot-ink);
 	--theme-nav-padding-block: 0.625rem;
 	--theme-nav-padding-inline: 0.75rem;
 	--theme-nav-hover-background: var(--theme-color-text);
@@ -34,14 +52,16 @@
 }
 
 @mixin inverse {
-	--theme-color-text: #fff;
-	--theme-color-heading: #fff;
-	--theme-color-surface: #000;
-	--theme-color-primary: #fff;
-	--theme-color-accent: #fff;
-	--theme-color-ui-contrast: #000;
-	--theme-color-surface-disabled: #222;
+	--theme-color-text: var(--tendot-white);
+	--theme-color-heading: var(--tendot-white);
+	--theme-color-surface: var(--tendot-ink);
+	--theme-color-primary: var(--tendot-white);
+	--theme-color-ui-contrast: var(--tendot-ink);
+	--theme-color-surface-disabled: #18253d;
 	--theme-color-muted: #ccc;
-	--theme-nav-hover-background: #fff;
-	--theme-nav-hover-text: #000;
+	--theme-link-color: var(--tendot-white);
+	--theme-button-primary-background: var(--tendot-white);
+	--theme-button-primary-text: var(--tendot-ink);
+	--theme-nav-hover-background: var(--tendot-white);
+	--theme-nav-hover-text: var(--tendot-ink);
 }

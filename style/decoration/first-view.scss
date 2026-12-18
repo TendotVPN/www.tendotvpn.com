@@ -1,0 +1,21 @@
+%d-first-view {
+	// Each source starts independently of the document's first-visible state.
+	--flux-first-visible: 0;
+
+	@media (prefers-reduced-motion: no-preference) {
+		:root[data-section-entrance]:not([data-page-exit="content"]) & {
+			--reveal-progress: calc(var(--flux-first-visible) * var(--sections-ready, 0));
+			opacity: var(--reveal-progress);
+			translate: 0 calc((1 - var(--reveal-progress)) * 0.75rem);
+			transition:
+				opacity 450ms ease var(--reveal-delay, 80ms),
+				translate 650ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 80ms);
+
+			&:focus-within {
+				opacity: 1;
+				translate: 0 0;
+				transition-delay: 0s;
+			}
+		}
+	}
+}

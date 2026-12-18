@@ -1,11 +1,19 @@
 @use "../../node_modules/flair/style/lib/flair";
 @use "../pattern/section-frame";
+@use "../decoration/first-view";
+@use "../decoration/section-wipe";
 
 introduction-area {
+	@extend %d-section-wipe;
 	display: block;
+	--section-wipe-offset: 500ms;
 
 	> section {
 		@extend %p-section-frame;
+
+		[data-flux~="flux-first-visible"] {
+			@extend %d-first-view;
+		}
 
 		.setup-steps {
 			display: grid;
@@ -20,7 +28,14 @@ introduction-area {
 				margin: 0;
 				min-inline-size: 0;
 
+				@for $index from 1 through 3 {
+					&:nth-child(#{$index}) {
+						--reveal-delay: #{80ms + $index * 80ms};
+					}
+				}
+
 				&::before {
+					color: var(--tendot-red-dark);
 					content: counter(step, decimal-leading-zero);
 					display: block;
 					border-block-start: 1px solid;

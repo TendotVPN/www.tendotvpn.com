@@ -1,0 +1,117 @@
+const root = document.documentElement;
+const svg = document.querySelector("hero-area .network-diagram > svg");
+
+if(root.hasAttribute("data-home-entrance") && svg) {
+	const scene = svg.querySelector(".network-scene");
+	scene.addEventListener("transitionstart", event => {
+		if(event.target === scene && event.propertyName === "opacity") {
+			revealSectionBackgrounds();
+		}
+	});
+	for(const eventName of ["transitionend", "transitioncancel"]) {
+		scene.addEventListener(eventName, event => {
+			if(event.target === scene && event.propertyName === "opacity") {
+				revealSectionBackgrounds();
+				revealSections();
+			}
+		});
+	}
+
+	const bounds = svg.getBoundingClientRect();
+	const unitsPerPixel = svg.viewBox.baseVal.width / bounds.width;
+	const core = svg.querySelector(".network-core");
+	core.style.transition = "none";
+	// SVG translations use its viewBox units, rather than viewport pixels.
+	root.style.setProperty("--home-circle-from-x",
+		`${(window.innerWidth / 2 - bounds.left - bounds.width / 2) * unitsPerPixel}px`);
+	root.style.setProperty("--home-circle-from-y",
+		`${(window.innerHeight / 2 - bounds.top - bounds.height / 2) * unitsPerPixel}px`);
+	// Commit the starting position before Flux starts the entrance transitions.
+	core.getBoundingClientRect();
+	core.style.removeProperty("transition");
+
+	if(root.hasAttribute("data-page-intro")) {
+		void revealPage(svg);
+	}
+}
+
+function revealSectionBackgrounds() {
+	if(!root.hasAttribute("data-section-entrance") || root.hasAttribute("data-section-wipes-ready")) {
+		return;
+	}
+
+	const sections = document.querySelectorAll("main > :not(hero-area)[data-flux~='flux-first-visible']");
+	let index = 0;
+	for(const section of sections) {
+		const bounds = section.getBoundingClientRect();
+		if(bounds.bottom > 0 && bounds.top < window.innerHeight) {
+			section.style.setProperty("--section-wipe-delay", `${80 + index * 110}ms`);
+			index++;
+		}
+	}
+
+	root.setAttribute("data-section-wipes-ready", "");
+}
+
+function revealSections() {
+	if(!root.hasAttribute("data-section-entrance") || root.hasAttribute("data-sections-ready")) {
+		return;
+	}
+
+	const elements = document.querySelectorAll([
+		"main > :not(hero-area) [data-flux~='flux-first-visible']",
+		"footer > [data-flux~='flux-first-visible']",
+	].join(", "));
+	let index = 0;
+	for(const element of elements) {
+		const bounds = element.getBoundingClientRect();
+		if(bounds.bottom > 0 && bounds.top < window.innerHeight) {
+			element.style.setProperty("--reveal-delay", `${80 + index * 90}ms`);
+			index++;
+		}
+	}
+
+	root.setAttribute("data-sections-ready", "");
+}
+
+async function revealPage(svg) {
+	const circle = svg.querySelector(".network-node").getBoundingClientRect();
+	const body = document.body.getBoundingClientRect();
+	const centreX = circle.left + circle.width / 2;
+	const centreY = circle.top + circle.height / 2;
+	const radius = Math.hypot(
+		Math.max(centreX, window.innerWidth - centreX),
+		Math.max(centreY, window.innerHeight - centreY),
+	);
+	document.body.style.transition = "none";
+	root.style.setProperty("--page-intro-x", `${centreX - body.left}px`);
+	root.style.setProperty("--page-intro-y", `${centreY - body.top}px`);
+	root.style.setProperty("--page-intro-circle-radius", `${circle.width / 2}px`);
+	root.style.setProperty("--page-intro-full-radius", `${radius}px`);
+	// Establish the empty mask before starting its first transition.
+	getComputedStyle(document.body).clipPath;
+	document.body.style.removeProperty("transition");
+
+	for(const phase of ["circle", "reveal"]) {
+		if(!root.hasAttribute("data-page-intro")) {
+			return;
+		}
+
+		root.setAttribute("data-page-intro", phase);
+		await new Promise(requestAnimationFrame);
+		await Promise.allSettled(document.body.getAnimations().map(animation => animation.finished));
+	}
+
+	if(root.hasAttribute("data-page-intro")) {
+		root.setAttribute("data-page-intro", "complete");
+	}
+}
+
+window.addEventListener("pageshow", event => {
+	if(event.persisted) {
+		root.removeAttribute("data-page-intro");
+		root.removeAttribute("data-home-entrance");
+		revealSectionBackgrounds();
+		revealSections();
+	}
+});

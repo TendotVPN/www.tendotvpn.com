@@ -1,10 +1,12 @@
 @use "../pattern/section-frame";
+@use "../decoration/hero-entrance";
 
 hero-area {
 	display: block;
 
 	> section {
 		@extend %p-section-frame;
+		@extend %d-hero-entrance;
 		text-align: center;
 		padding-block-start: clamp(3rem, 6vw, 6rem);
 		padding-block-end: 3rem;
@@ -22,9 +24,13 @@ hero-area {
 				display: block;
 				inline-size: 100%;
 				block-size: auto;
+				overflow: visible;
 			}
 
-			.network-node { fill: var(--theme-color-surface); }
+			.network-node {
+				fill: var(--tendot-red);
+				stroke: none;
+			}
 		}
 	}
 }

@@ -1,6 +1,8 @@
 @use "../node_modules/flair/style/lib/flair";
 @use "../node_modules/flair/style/lib/theme/base";
 @use "theme/tendot";
+@use "decoration/page-intro";
+@use "decoration/page-exit";
 @use "font/space-grotesk";
 @use "font/ibm-plex-sans";
 @use "page/common";
@@ -11,8 +13,19 @@
 @use "component/pricing-area";
 
 :root {
+	@extend %d-page-intro;
+	@extend %d-page-exit;
 	@include base.base;
 	@include tendot.tendot;
+	--home-entrance-progress: var(--flux-first-visible, 0);
+
+	&[data-sections-ready] {
+		--sections-ready: 1;
+	}
+
+	&[data-section-wipes-ready] {
+		--section-wipes-ready: 1;
+	}
 }
 
 .inverse {
