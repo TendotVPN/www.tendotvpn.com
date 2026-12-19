@@ -46,6 +46,7 @@ if(svg) {
 	const laptopRoutes = routes.filter(route => route.path.dataset.kind === "laptop");
 	const serverRoutes = routes.filter(route => route.path.dataset.kind === "server");
 	const active = new Set();
+	const serverLights = new Map();
 	let layout = null;
 	let visible = false;
 	let running = false;
@@ -55,11 +56,74 @@ if(svg) {
 		return min + Math.random() * (max - min);
 	}
 
-	function play(element, keyframes, options) {
+	function animate(element, keyframes, options) {
 		const animation = element.animate(keyframes, options);
 		active.add(animation);
-		return animation.finished.then(() => true, () => false)
-			.finally(() => active.delete(animation));
+		void animation.finished.then(() => active.delete(animation), () => active.delete(animation));
+		return animation;
+	}
+
+	function play(element, keyframes, options) {
+		return animate(element, keyframes, options).finished.then(() => true, () => false);
+	}
+
+	function lightServer(server) {
+		let state = serverLights.get(server);
+		if(!state?.lit) {
+			const previous = state;
+			state = {lit: true, timer: null, expiresAt: 0, animations: new Map()};
+			serverLights.set(server, state);
+
+			for(const led of server.querySelectorAll(".network-leds > circle")) {
+				// A signal arriving during fade-out resumes from the rendered colour.
+				const style = getComputedStyle(led);
+				const from = {fill: style.fill, transform: style.transform};
+				previous?.animations.get(led)?.cancel();
+				const colours = Array.from({length: 5}, () => ({
+					fill: ledColours[Math.floor(random(0, ledColours.length))],
+					transform: `scale(${random(1.8, 2.3)})`,
+				}));
+				const entrance = animate(led, [from, colours[0]], {
+					duration: 180, delay: random(0, 120), easing: "ease-in-out",
+				});
+				state.animations.set(led, entrance);
+				void entrance.finished.then(() => {
+					if(!state.lit || serverLights.get(server) !== state) {
+						return;
+					}
+					const cycle = animate(led, [...colours, colours[0]], {
+						duration: random(1000, 1600), iterations: Infinity, easing: "ease-in-out",
+					});
+					state.animations.set(led, cycle);
+				}, () => {});
+			}
+		}
+
+		// Retriggering changes only the deadline; each colour cycle keeps its phase.
+		clearTimeout(state.timer);
+		const now = performance.now();
+		state.expiresAt = Math.max(state.expiresAt, now + random(1200, 2600));
+		state.timer = setTimeout(() => fadeServer(server, state), state.expiresAt - now);
+	}
+
+	function fadeServer(server, state) {
+		state.lit = false;
+		const fades = [];
+		for(const [led, animation] of state.animations) {
+			const style = getComputedStyle(led);
+			const from = {fill: style.fill, transform: style.transform};
+			animation.cancel();
+			const fade = animate(led, [from, {fill: white, transform: "scale(1)"}], {
+				duration: 260, easing: "ease-in-out",
+			});
+			state.animations.set(led, fade);
+			fades.push(fade.finished);
+		}
+		void Promise.allSettled(fades).then(() => {
+			if(serverLights.get(server) === state) {
+				serverLights.delete(server);
+			}
+		});
 	}
 
 	async function transmit(route) {
@@ -100,28 +164,18 @@ if(svg) {
 			return;
 		}
 
-		const duration = random(1200, 2600);
-		for(const led of servers[server].querySelectorAll(".network-leds > circle")) {
-			const colours = Array.from({length: 5}, () => ({
-				fill: ledColours[Math.floor(random(0, ledColours.length))],
-				transform: `scale(${random(1.8, 2.3)})`,
-			}));
-			void play(led, [
-				{fill: white, transform: "scale(1)"},
-				...colours,
-				{fill: white, transform: "scale(1)"},
-			], {
-				duration,
-				delay: random(0, 120),
-				easing: "ease-in-out",
-			});
-		}
+		lightServer(servers[server]);
 	}
 
 	function stop() {
 		running = false;
 		clearTimeout(timer);
 		timer = null;
+		for(const state of serverLights.values()) {
+			state.lit = false;
+			clearTimeout(state.timer);
+		}
+		serverLights.clear();
 		for(const animation of active) {
 			animation.cancel();
 		}

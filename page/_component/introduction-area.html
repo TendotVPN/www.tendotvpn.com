@@ -1,17 +1,67 @@
-<section id="intro">
-	<h2 data-flux="flux-first-visible">How it works</h2>
+<section id="intro" aria-labelledby="setup-heading">
+	<header class="setup-heading" data-flux="flux-first-visible">
+		<h2 id="setup-heading">How it works.</h2>
+	</header>
 	<ol class="setup-steps">
-		<li data-flux="flux-first-visible">
-			<h3>Connect a server</h3>
-			<p>Name your network, then run the installation script on the server you want to protect.</p>
+		<li class="setup-server" data-flux="flux-pointer-global flux-scroll-progress">
+			<div class="setup-copy" data-flux="flux-first-visible">
+				<h3>Connect your server.</h3>
+				<p>Create a network in the management console, then run its installation script on your server. It checks in with Tendot and is ready for your team.</p>
+				<p class="setup-note">One command to connect within a few seconds.</p>
+			</div>
+			<div class="setup-scene terminal-scene" data-flux="flux-first-visible" aria-hidden="true">
+				<div class="setup-window terminal-window">
+					<div class="window-bar"><span class="window-dots"><i></i><i></i><i></i></span><span>admin@workshop: ~</span><span></span></div>
+					<div class="terminal-content">
+						<p class="terminal-command"><span class="terminal-prompt">$</span> <span class="terminal-command-text">sudo ./tendot-install.sh</span></p>
+						<p class="terminal-muted">Connecting this server to Tendot…</p>
+						<div class="terminal-output">
+							<div class="terminal-log" hidden></div>
+							<div class="terminal-result">
+								<div class="terminal-checks"><p><span>✓</span> Server registered</p><p><span>✓</span> Private network configured</p><p><span>✓</span> Ready for connections</p></div>
+								<p class="terminal-address"><span>Workshop</span><strong>10.10.20.1</strong></p>
+							</div>
+						</div>
+						<p class="terminal-finish"><span class="terminal-prompt">$</span> <span class="terminal-cursor"></span></p>
+					</div>
+				</div>
+			</div>
 		</li>
-		<li data-flux="flux-first-visible">
-			<h3>Invite your team</h3>
-			<p>Approve individual email addresses or a company domain. Choose which subnet each person joins.</p>
+		<li class="setup-invite" data-flux="flux-pointer-global flux-scroll-progress">
+			<div class="setup-copy" data-flux="flux-first-visible">
+				<h3>Send an invitation.</h3>
+				<p>Choose who can join and which servers they can reach. Your colleagues receive an email with a link to get set up.</p>
+				<p class="setup-note">No certificates to copy. No profiles to email.</p>
+			</div>
+			<div class="setup-scene invite-scene" data-flux="flux-first-visible" aria-hidden="true">
+				<div class="setup-window email-window">
+					<div class="email-toolbar"><span>Inbox</span><span>↶ &nbsp; ···</span></div>
+					<div class="email-content">
+						<p class="email-subject">You’re invited to access Workshop</p>
+						<div class="email-sender"><span class="mini-brand">10.</span><span><strong>Tendot VPN</strong><small>To: cody@example.com</small></span><span class="email-time">09:41</span></div>
+						<div class="email-message"><p>Hi Cody,</p><p>You’ve been invited to join your team’s private network.</p><span class="illustrated-button">Accept invitation <span>↗</span></span><p class="email-signoff">See you on the network.<br>Tendot</p></div>
+					</div>
+				</div>
+			</div>
 		</li>
-		<li data-flux="flux-first-visible">
-			<h3>Sign in once</h3>
-			<p>Your team installs the client and signs in with a work account. Tendot handles the VPN profile and certificate renewals.</p>
+		<li class="setup-connect" data-flux="flux-pointer-global flux-scroll-progress">
+			<div class="setup-copy" data-flux="flux-first-visible">
+				<h3>Sign in.<br>Switch on.</h3>
+				<p>Install the client and browser extension, then sign in with your work account. Enable Tendot to reach the servers you’ve been given access to.</p>
+				<p class="setup-note">Certificates are generated and renewed automatically.</p>
+			</div>
+			<div class="setup-scene browser-scene" data-flux="flux-first-visible" aria-hidden="true">
+				<div class="setup-window browser-window">
+					<div class="browser-toolbar"><span class="browser-back">← &nbsp; →</span><span class="browser-address">workshop.internal</span><span class="browser-extension">10.</span><span>⋮</span></div>
+					<div class="browser-page"><span class="workshop-mark">W<span>/</span></span><p>Workshop</p><div class="browser-placeholder"></div><div class="browser-placeholder short"></div><span class="private-label">Private company server</span></div>
+				</div>
+				<div class="extension-window">
+					<div class="extension-heading"><span class="mini-brand">10.</span><strong>Tendot VPN</strong><span>···</span></div>
+					<div class="extension-status"><span class="connection-dot"></span><span class="connection-label">Connected</span><span class="extension-switch"></span></div>
+					<div class="extension-network"><small>Your network</small><strong>Workshop</strong><span>10.10.20.14</span></div>
+					<div class="extension-account">cody@example.com</div>
+				</div>
+			</div>
 		</li>
 	</ol>
 </section>

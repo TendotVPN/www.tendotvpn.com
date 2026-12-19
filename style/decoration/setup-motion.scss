@@ -1,0 +1,110 @@
+%d-setup-motion {
+	@media (prefers-reduced-motion: no-preference) {
+		&[data-setup-motion] {
+			--window-progress: 0;
+			--window-tilt-x: calc((clamp(0, var(--flux-scroll-progress-y, 0.5), 1) - 0.5) * 8deg);
+			--window-tilt-y: calc((clamp(0, var(--flux-scroll-progress-y, 0.5), 1) - 0.5) * -4deg);
+			--window-roll: calc((clamp(0, var(--flux-scroll-progress-y, 0.5), 1) - 0.5) * 6deg);
+
+			&:where([data-setup-pointer] *) {
+				--window-tilt-x: calc((0.5 - var(--flux-pointer-global-y, 0.5)) * 6deg);
+				--window-tilt-y: calc((var(--flux-pointer-global-x, 0.5) - 0.5) * 8deg);
+				--window-roll: calc((var(--flux-pointer-global-x, 0.5) - 0.5) * 4deg);
+			}
+
+			&[data-setup-visible] {
+				--window-progress: 1;
+			}
+
+			> .setup-window, > .extension-window {
+				transform:
+					translate3d(0, calc((1 - var(--window-progress)) * 3rem), calc((1 - var(--window-progress)) * -70px))
+					rotateX(calc((1 - var(--window-progress)) * -18deg + var(--window-tilt-x) * var(--window-motion-strength, 1)))
+					rotateY(calc(var(--window-angle-y) + (1 - var(--window-progress)) * var(--window-entry-y) + var(--window-tilt-y) * var(--window-motion-strength, 1)))
+					rotateZ(calc(var(--window-angle-z) + (1 - var(--window-progress)) * var(--window-entry-z) + var(--window-roll) * var(--window-roll-strength, 1)));
+				transition: transform var(--window-motion-duration, 1100ms) cubic-bezier(0.18, 0.75, 0.25, 1);
+			}
+		}
+	}
+}
+
+.extension-window[data-connection-state="disconnected"] {
+	--connection-color: var(--tendot-red-bright);
+
+	.extension-switch::after { translate: 0 0; }
+}
+
+.extension-window[data-connection-state="connecting"] {
+	--connection-color: var(--tendot-led-amber);
+
+	.connection-dot {
+		inline-size: 0.75em;
+		block-size: 0.75em;
+		background: transparent;
+		border: 1.5px solid #ffffff33;
+		border-block-start-color: var(--connection-color);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.extension-window .extension-switch { transition: background-color 300ms ease; }
+	.extension-window .extension-switch::after { transition: translate 260ms cubic-bezier(0.22, 1, 0.36, 1); }
+	.extension-window[data-connection-state="connecting"] .connection-dot { animation: setup-connection-spin 700ms linear infinite; }
+	.extension-window:is([data-connection-state="connected"], :not([data-connection-state])) .connection-dot {
+		animation: setup-connected-pulse 2400ms ease-in-out infinite;
+	}
+}
+
+@keyframes setup-connected-pulse {
+	0%, 100% {
+		scale: 1;
+		box-shadow: 0 0 0 0 transparent;
+	}
+	50% {
+		scale: 1.15;
+		box-shadow: 0 0 0 0.3em color-mix(in srgb, var(--connection-color) 15%, transparent);
+	}
+}
+
+@keyframes setup-connection-spin {
+	to { transform: rotate(1turn); }
+}
+
+// The completed terminal remains the default when the enhancement is absent.
+.terminal-window[data-terminal-state] {
+	.terminal-muted, .terminal-result, .terminal-finish {
+		visibility: hidden;
+	}
+
+	&[data-terminal-state="connecting"], &[data-terminal-state="checks"], &[data-terminal-state="complete"] {
+		.terminal-muted { visibility: visible; }
+	}
+
+	&[data-terminal-state="checks"], &[data-terminal-state="complete"] {
+		.terminal-result { visibility: visible; }
+	}
+
+	.terminal-checks > p {
+		opacity: 0;
+		translate: 0 0.3em;
+		transition: opacity 220ms ease, translate 300ms ease;
+
+		&[data-terminal-shown] { opacity: 1; translate: 0 0; }
+	}
+
+	.terminal-address { opacity: 0; transition: opacity 300ms ease; }
+
+	&[data-terminal-state="complete"] {
+		.terminal-address { opacity: 1; }
+		.terminal-finish { visibility: visible; }
+	}
+
+	&[data-terminal-state="typing"] .terminal-command-text::after {
+		content: "";
+		display: inline-block;
+		inline-size: 0.6em;
+		block-size: 1em;
+		background: currentColor;
+		vertical-align: middle;
+	}
+}

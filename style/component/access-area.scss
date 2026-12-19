@@ -25,7 +25,7 @@ access-area {
 				gap: 6%;
 			}
 
-			@each $colleague in alice, ben, jules {
+			@each $colleague in alice, ben, cody {
 				&:has(input[value="#{$colleague}"]:checked) .access-route[data-colleague="#{$colleague}"] {
 					display: block;
 				}
