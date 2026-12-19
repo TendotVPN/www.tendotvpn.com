@@ -162,6 +162,8 @@ pricing-area {
 		.price-crowd {
 			display: flex;
 			flex-wrap: wrap;
+			align-content: flex-start;
+			align-items: flex-start;
 			justify-content: center;
 			row-gap: 6px;
 			interpolate-size: allow-keywords;

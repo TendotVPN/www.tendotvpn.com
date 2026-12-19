@@ -1,3 +1,5 @@
+@use "../../node_modules/flair/style/lib/flair";
+
 %d-section-wipe {
 	background: var(--theme-color-page);
 	--flux-first-visible: 0;
@@ -11,6 +13,11 @@
 			mask-position: top;
 			mask-repeat: no-repeat;
 			transition: mask-size 850ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--section-wipe-delay, 80ms) + var(--section-wipe-offset, 0ms));
+
+			@media (width <= flair.$break-nav), (pointer: coarse) {
+				// A scroll reveal should follow the swipe without the desktop staging delay.
+				transition-delay: 0s;
+			}
 
 			&:focus-within {
 				mask-size: 100% 100%;

@@ -76,7 +76,9 @@ function initialiseScenes(area) {
 			return;
 		}
 
-		const ready = !root.hasAttribute("data-section-entrance") || root.hasAttribute("data-sections-ready");
+		const ready = area.hasAttribute("data-intro-wipe")
+			? area.dataset.introWipe !== "pending"
+			: !root.hasAttribute("data-section-entrance") || root.hasAttribute("data-sections-ready");
 		for(const scene of scenes) {
 			scene.element.setAttribute("data-setup-motion", "");
 			if(!scene.inView || scene.entered || !ready || document.hidden) {
@@ -248,6 +250,7 @@ function initialiseScenes(area) {
 
 	const readiness = new MutationObserver(sync);
 	readiness.observe(root, {attributes: true, attributeFilter: ["data-section-entrance", "data-sections-ready"]});
+	readiness.observe(area, {attributes: true, attributeFilter: ["data-intro-wipe"]});
 	reducedMotion.addEventListener("change", sync);
 	document.addEventListener("visibilitychange", sync);
 	window.addEventListener("pagehide", () => {

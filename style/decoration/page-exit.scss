@@ -15,6 +15,16 @@
 	}
 
 	&[data-page-exit="content"] > body {
+		> main.home-page > :not(hero-area),
+		&:has(> main.home-page) > footer {
+			background-color: var(--tendot-ink);
+			transition: background-color 300ms ease;
+
+			@media (prefers-reduced-motion: reduce) {
+				transition: none;
+			}
+		}
+
 		> header > a, > header > nav,
 		> main.content-page > *,
 		> main > hero-area > section > *,
@@ -28,7 +38,8 @@
 			}
 		}
 
-		> main > * > section {
+		> main > * > section,
+		> main.home-page .setup-steps > li {
 			border-color: transparent;
 			transition: border-color 300ms ease;
 

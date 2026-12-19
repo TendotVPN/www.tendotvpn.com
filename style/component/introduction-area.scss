@@ -1,13 +1,22 @@
 @use "../../node_modules/flair/style/lib/flair";
 @use "../pattern/section-frame";
 @use "../decoration/first-view";
-@use "../decoration/section-wipe";
 @use "../decoration/setup-motion";
 
 introduction-area {
-	@extend %d-section-wipe;
 	display: block;
-	--section-wipe-offset: 500ms;
+	background: var(--theme-color-page);
+	// The walkthrough reveals on entry, independently of the hero's wire sequence.
+	--sections-ready: 1;
+
+	@media (prefers-reduced-motion: no-preference) {
+		&[data-intro-wipe]:not([data-intro-wipe="complete"]) {
+			mask-image: linear-gradient(#000, #000);
+			mask-size: 100% 0px;
+			mask-position: top;
+			mask-repeat: no-repeat;
+		}
+	}
 
 	> section {
 		@extend %p-section-frame;
