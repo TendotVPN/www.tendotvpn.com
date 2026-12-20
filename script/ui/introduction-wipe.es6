@@ -1,6 +1,7 @@
 const introduction = document.querySelector("introduction-area");
 
-if(introduction) {
+// Ordinary page navigation keeps the element fades without replaying the wipe.
+if(introduction && document.documentElement.hasAttribute("data-home-entrance")) {
 	initialiseWipe(introduction);
 }
 
@@ -22,17 +23,24 @@ function initialiseWipe(area) {
 		animation?.cancel();
 		observer.disconnect();
 		introObserver.disconnect();
+		window.removeEventListener("scroll", completeOnScroll);
+	}
+
+	function completeOnScroll() {
+		if(window.scrollY > 0) {
+			complete();
+		}
 	}
 
 	function reveal() {
-		if(reducedMotion.matches || heroBeyondViewport) {
+		if(reducedMotion.matches || heroBeyondViewport || window.scrollY > 0) {
 			complete();
 			return;
 		}
 		if(started || !visible || document.hidden) {
 			return;
 		}
-		// Match the first dotted route appearing, for both entrance and logo reset.
+		// Wait for the midpoint of the dotted routes, for both entrance and logo reset.
 		if(root.hasAttribute("data-home-entrance") && !root.hasAttribute("data-section-wipes-ready")) {
 			return;
 		}
@@ -69,5 +77,6 @@ function initialiseWipe(area) {
 	document.addEventListener("visibilitychange", reveal);
 	area.addEventListener("focusin", complete);
 	window.addEventListener("pagehide", complete);
+	window.addEventListener("scroll", completeOnScroll, {passive: true});
 	reveal();
 }

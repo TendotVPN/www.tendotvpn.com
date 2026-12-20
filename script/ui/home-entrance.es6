@@ -5,15 +5,42 @@ if(root.hasAttribute("data-home-entrance") && svg) {
 	const routes = svg.querySelectorAll(".network-route-reveal");
 	const wires = svg.querySelector(".network-wires");
 	wires.style.setProperty("--last-route-order", routes.length - 1);
+	let sectionWipeTimer = null;
 
-	// Sequence sections from the visible group, rather than an SVG mask in defs.
-	wires.addEventListener("transitionstart", event => {
+	function skipEntranceOnScroll() {
+		if(window.scrollY <= 0) {
+			return;
+		}
+
+		// Release the hero's timing gates while keeping each element's scroll reveal.
+		clearTimeout(sectionWipeTimer);
+		root.setAttribute("data-sections-ready", "");
+		root.setAttribute("data-section-wipes-ready", "");
+		root.removeAttribute("data-page-intro");
+		root.removeAttribute("data-home-entrance");
+		window.removeEventListener("scroll", skipEntranceOnScroll);
+	}
+
+	window.addEventListener("scroll", skipEntranceOnScroll, {passive: true});
+
+	// Start the wipe halfway between the first and last dotted routes appearing.
+	wires.addEventListener("transitionrun", event => {
 		if(event.target === wires && event.propertyName === "opacity") {
-			revealSectionBackgrounds();
+			if(!root.hasAttribute("data-home-entrance")) {
+				return;
+			}
+
+			const transition = wires.getAnimations().find(animation => animation.transitionProperty === "opacity");
+			const timing = transition.effect.getTiming();
+			clearTimeout(sectionWipeTimer);
+			sectionWipeTimer = setTimeout(revealSectionBackgrounds,
+				Math.max(0, timing.delay + timing.duration / 2 - transition.currentTime));
 		}
 	});
 	wires.addEventListener("transitionend", event => {
 		if(event.target === wires && event.propertyName === "opacity") {
+			clearTimeout(sectionWipeTimer);
+			window.removeEventListener("scroll", skipEntranceOnScroll);
 			revealSectionBackgrounds();
 			revealSections();
 			root.removeAttribute("data-home-entrance");
@@ -38,6 +65,7 @@ if(root.hasAttribute("data-home-entrance") && svg) {
 	}
 	getComputedStyle(svg.parentElement, "::before").clipPath;
 	root.dispatchEvent(new Event("tendot:home-entrance-start"));
+	skipEntranceOnScroll();
 
 	if(root.hasAttribute("data-page-intro")) {
 		void revealPage(svg);
