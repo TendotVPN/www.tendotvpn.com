@@ -47,6 +47,16 @@ pricing-area {
 			.price-count, .price-total {
 				@extend %d-rolling-number;
 			}
+
+			.counter-digit {
+				mask-image: linear-gradient(
+					to bottom,
+					transparent,
+					black 0.125em,
+					black calc(100% - 0.125em),
+					transparent
+				);
+			}
 		}
 
 		.price-ruler {

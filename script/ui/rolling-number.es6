@@ -86,9 +86,16 @@ export function createRollingNumber(element, prefix = "") {
 			}
 
 			column.animation?.cancel();
+			// Longer turns leave a wider vertical trail, fading as the reel settles.
+			const blur = Math.min(Math.abs(to - from) * 0.012, 0.12);
+			const textShadow = [-2, -1, 1, 2].map(offset => {
+				offset *= 10;
+				const opacity = 25;
+				return `0 ${offset * blur}em 0 color-mix(in srgb, currentColor ${opacity}%, transparent)`;
+			}).join(", ");
 			const animation = column.strip.animate([
-				{transform: `translateY(-${from}em)`},
-				{transform: `translateY(-${to}em)`},
+				{transform: `translateY(-${from}em)`, textShadow},
+				{transform: `translateY(-${to}em)`, textShadow: "none"},
 			], {
 				duration: 450,
 				easing: "cubic-bezier(0.22, 1, 0.36, 1)",
